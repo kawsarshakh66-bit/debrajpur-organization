@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>দেবরাজপুর মানবিক কল্যাণ সংগঠন</title>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<style>
+:root{
+  --fb:#1877f2;--green:#159447;--green2:#0d7b3c;--bg:#f0f2f5;--card:#fff;
+  --text:#1c1e21;--muted:#65676b;--line:#dddfe2;--danger:#e41e3f;--gold:#f7b928;
+}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,"Noto Sans Bengali",sans-serif;color:var(--text)}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.hidden{display:none!important}.topbar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);height:62px;display:flex;align-items:center;padding:0 14px;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}.logo{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#e8f5e9}
+.brand-title{font-weight:800;color:var(--green2);font-size:15px;line-height:1.2;max-width:220px}
+.search{margin-left:auto;width:min(330px,42vw);border:0;background:#f0f2f5;border-radius:22px;padding:10px 14px;outline:none}
+.iconbtn{border:0;background:#f0f2f5;width:40px;height:40px;border-radius:50%;font-size:18px}
+.page{max-width:850px;margin:0 auto;padding:16px 12px 90px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.pad{padding:15px}.section-title{font-size:19px;font-weight:800;margin:0 0 12px}
+.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}
+.auth-card{width:min(430px,100%);background:#fff;border-radius:16px;padding:24px;box-shadow:0 8px 30px #00000012}
+.auth-card h1{color:var(--green2);font-size:23px;margin:0 0 6px}.sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+.field{margin:9px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+input,textarea,select{width:100%;border:1px solid #ccd0d5;border-radius:9px;padding:11px;outline:none;background:#fff}
+textarea{resize:vertical}.primary{background:var(--fb);color:#fff;border:0;border-radius:8px;padding:11px 16px;font-weight:700}.green{background:var(--green);color:#fff;border:0;border-radius:8px;padding:11px 16px;font-weight:700}.soft{background:#e4e6eb;border:0;border-radius:8px;padding:10px 15px;font-weight:700}.danger{background:#fee2e2;color:#b91c1c;border:0;border-radius:8px;padding:9px 13px;font-weight:700}
+.auth-actions{display:flex;gap:8px;margin-top:14px}.auth-actions>*{flex:1}
+.msg{padding:9px;border-radius:8px;background:#fff4cc;color:#7a5a00;font-size:13px;margin:10px 0}.error{background:#ffe3e8;color:#a4132f}
+.composer{padding:12px}.composer-top{display:flex;gap:10px;align-items:center}.avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#e4e6eb}.composer input{background:#f0f2f5;border:0;border-radius:22px;padding:12px;cursor:pointer}.composer-tools{display:flex;border-top:1px solid var(--line);margin-top:12px;padding-top:10px;gap:6px}.tool{flex:1;border:0;background:#fff;padding:9px;border-radius:8px;font-weight:700;color:var(--muted)}
+.tool:hover{background:#f0f2f5}.post-head{display:flex;gap:10px;padding:13px 14px 7px}.post-meta{flex:1}.author{font-weight:800}.time{font-size:12px;color:var(--muted);margin-top:3px}.verified{display:inline-flex;align-items:center;justify-content:center;background:#1877f2;color:#fff;border-radius:50%;width:16px;height:16px;font-size:11px;margin-left:4px;vertical-align:middle}
+.post-menu{border:0;background:#f0f2f5;width:34px;height:34px;border-radius:50%}.caption{padding:6px 14px 12px;white-space:pre-wrap;line-height:1.45}.media{width:100%;max-height:560px;object-fit:cover;display:block;background:#111}.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:#fff}.gallery img{width:100%;height:260px;object-fit:cover}.gallery img:first-child:last-child{grid-column:1/-1;height:auto;max-height:560px}
+.post-stats{display:flex;justify-content:space-between;padding:8px 14px;color:var(--muted);font-size:13px}.post-actions{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin:0 12px}.post-actions button{border:0;background:#fff;padding:10px;color:#65676b;font-weight:700}.post-actions button:hover{background:#f0f2f5}.liked{color:#1877f2!important}.love{color:#e41e3f!important}
+.comment-area{padding:10px 14px;border-top:1px solid var(--line);background:#fafbfc}.comment-row{display:flex;gap:8px;margin:8px 0}.comment-bubble{background:#f0f2f5;border-radius:16px;padding:8px 11px;flex:1}.comment-name{font-weight:800;font-size:13px}.comment-text{font-size:14px;margin-top:2px}.reply{font-size:12px;color:var(--fb);font-weight:700;cursor:pointer;margin-top:3px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:30;display:flex;justify-content:center}.nav-inner{max-width:850px;width:100%;display:grid;grid-template-columns:repeat(6,1fr)}.nav button{border:0;background:#fff;color:var(--muted);padding:8px 2px 9px;font-size:11px;font-weight:700}.nav button.active{color:var(--fb)}.nav i{display:block;font-style:normal;font-size:20px;line-height:20px}
+.profile-cover{height:220px;background:linear-gradient(135deg,#159447,#1877f2);position:relative}.cover-img{width:100%;height:100%;object-fit:cover}.cover-edit{position:absolute;right:12px;bottom:12px}.profile-main{padding:0 15px 15px;position:relative}.profile-avatar{width:120px;height:120px;border:5px solid #fff;border-radius:50%;object-fit:cover;margin-top:-60px;background:#eee}.profile-name{font-size:23px;font-weight:900;margin-top:5px}.stats{display:flex;gap:28px;color:var(--muted);font-size:13px;margin:8px 0}.stat b{color:var(--text);font-size:16px}
+.tabs{display:flex;gap:5px;border-top:1px solid var(--line);padding-top:9px}.tabs button{flex:1;border:0;background:#f0f2f5;padding:9px;border-radius:8px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat-card{padding:15px;border-radius:12px;background:#fff;border:1px solid var(--line)}.big{font-size:25px;font-weight:900}.small{font-size:12px;color:var(--muted)}
+.payment-methods{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pay-option{border:2px solid #ddd;border-radius:12px;padding:15px;text-align:center;background:#fff}.pay-option.active{border-color:var(--fb);background:#eef5ff}.pay-option b{display:block;font-size:18px}.pay-number{font-size:18px;font-weight:900;color:var(--green2);margin:6px 0}.status{display:inline-block;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:800}.pending{background:#fff3cd;color:#8a6500}.approved{background:#d1fae5;color:#065f46}.rejected{background:#fee2e2;color:#991b1b}
+.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;font-size:12px}.table th,.table td{padding:9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}.table th{background:#f5f6f7}
+.notice{padding:14px}.notice h3{margin:0 0 5px}.notice p{margin:0;white-space:pre-wrap;line-height:1.45}.chat-list{display:flex;flex-direction:column;gap:7px}.bubble{max-width:78%;padding:9px 12px;border-radius:16px;background:#f0f2f5}.mine{align-self:flex-end;background:#1877f2;color:#fff}.chat-compose{display:flex;gap:8px;position:sticky;bottom:72px;background:#fff;padding:9px;border:1px solid var(--line);border-radius:10px}.chat-compose input{flex:1}
+.admin-badge{background:#e8f2ff;color:#0b63ce;border-radius:8px;padding:5px 8px;font-size:11px;font-weight:900}.empty{text-align:center;padding:28px;color:var(--muted)}
+.hamburger{border:0;background:#f0f2f5;width:40px;height:40px;border-radius:9px;font-size:23px;flex:0 0 auto}
+.drawer-overlay{position:fixed;inset:0;background:#0008;z-index:39;opacity:0;visibility:hidden;transition:.25s}
+.drawer{position:fixed;top:0;bottom:0;left:-250px;width:250px;max-width:82vw;background:#fff;z-index:40;box-shadow:4px 0 18px #0002;transition:left .25s;overflow-y:auto;padding:16px}
+.drawer.open{left:0}.drawer-overlay.open{opacity:1;visibility:visible}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:14px;border-bottom:1px solid var(--line);font-weight:800;color:var(--green2)}
+.drawer-close{border:0;background:#f0f2f5;border-radius:50%;width:36px;height:36px;font-size:21px}
+.drawer-links{display:flex;flex-direction:column;gap:5px;margin-top:12px}
+.drawer-links button{border:0;background:#fff;text-align:left;padding:12px;border-radius:9px;font-weight:700;color:var(--text)}
+.drawer-links button:hover{background:#f0f2f5}
+.private-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.private-head button{border:0;border-radius:8px;padding:8px 12px;background:#e4e6eb;font-weight:700}
+.private-thread{min-height:180px;max-height:52vh;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:10px;background:#fafbfc;border-radius:10px}
+.private-compose{display:flex;gap:8px;margin-top:10px}.private-compose input{flex:1;min-width:0}
+
+.ledger-month{border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;background:#fff}
+.ledger-month button{border:0;background:transparent;color:var(--green2);font-weight:800;text-align:left;width:100%;padding:0}
+.ledger-numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.ledger-numbers span{font-size:12px;color:var(--muted)}
+.ledger-numbers b{display:block;color:var(--text);font-size:14px}
+.ledger-total{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ledger-total .stat-card{padding:10px}
+.dues-table{min-width:1120px}.dues-input{width:72px;min-width:72px;padding:7px 5px!important;font-size:13px!important;border:1px solid var(--line)!important;border-radius:7px!important}.dues-table td:first-child{min-width:145px;white-space:normal}
+@media(max-width:600px){
+ .brand-title{max-width:145px;font-size:13px}.search{display:none}.page{padding:10px 8px 88px}
+ .gallery img{height:190px}.profile-cover{height:180px}.profile-avatar{width:100px;height:100px;margin-top:-50px}.grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div id="authSection" class="auth-wrap">
+  <div class="auth-card">
+    <h1>দেবরাজপুর মানবিক কল্যাণ সংগঠন</h1>
+    <div class="sub">সদস্যদের জন্য Social + Payment System · Storage ছাড়া সংস্করণ</div>
+
+    <div id="loginBox">
+      <div class="field"><label>ইমেইল</label><input id="loginEmail" type="email" placeholder="আপনার ইমেইল"></div>
+      <div class="field"><label>পাসওয়ার্ড</label><input id="loginPassword" type="password" placeholder="পাসওয়ার্ড"></div>
+      <button class="primary" style="width:100%" id="loginBtn">লগইন</button>
+      <div class="auth-actions"><button class="soft" id="showRegister">নতুন সদস্য</button><button class="soft" id="resetBtn">পাসওয়ার্ড ভুলে গেছেন?</button></div>
+    </div>
+
+    <div id="registerBox" class="hidden">
+      <div class="field"><label>নাম</label><input id="regName" placeholder="পূর্ণ নাম"></div>
+      <div class="field"><label>ফোন</label><input id="regPhone" placeholder="01XXXXXXXXX"></div>
+      <div class="field"><label>ইমেইল</label><input id="regEmail" type="email" placeholder="ইমেইল"></div>
+      <div class="field"><label>পাসওয়ার্ড</label><input id="regPassword" type="password" placeholder="কমপক্ষে ৬ অক্ষর"></div>
+      <button class="green" style="width:100%" id="registerBtn">রেজিস্ট্রেশন</button>
+      <button class="soft" style="width:100%;margin-top:8px" id="showLogin">লগইনে ফিরুন</button>
+    </div>
+    <div id="authMsg"></div>
+  </div>
+</div>
+
+<div id="appSection" class="hidden">
+<header class="topbar">
+  <button class="hamburger" id="drawerOpen" aria-label="মেনু খুলুন">☰</button>
+  <div class="brand">
+    <img id="orgLogo" class="logo" src="" alt="logo">
+    <div class="brand-title">দেবরাজপুর মানবিক কল্যাণ সংগঠন</div>
+  </div>
+  <input id="searchInput" class="search" placeholder="সদস্য বা পোস্ট খুঁজুন...">
+  <button class="iconbtn" id="notifyBtn" title="নোটিফিকেশন">🔔</button>
+  <button class="iconbtn" id="logoutBtn" title="লগআউট">↪</button>
+</header>
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="sideDrawer" aria-label="প্রধান মেনু">
+  <div class="drawer-head"><span>দেবরাজপুর সংগঠন</span><button class="drawer-close" id="drawerClose" aria-label="মেনু বন্ধ করুন">×</button></div>
+  <nav class="drawer-links">
+    <button data-drawer-page="homePage">🏠 হোম</button>
+    <button data-drawer-page="peoplePage">👥 সদস্য</button>
+    <button data-drawer-page="paymentPage">💳 পেমেন্ট</button>
+    <button data-drawer-page="donorPage">🩸 রক্তদাতা</button>
+    <button data-drawer-page="chatPage">✉️ ব্যক্তিগত ইনবক্স</button>
+    <button data-drawer-page="noticePage">📢 নোটিশ</button>
+    <button data-drawer-page="profilePage">👤 প্রোফাইল</button>
+    <button data-drawer-page="adminPage" id="drawerAdminLink">⚡ অ্যাডমিন</button>
+  </nav>
+</aside>
+
+<main id="homePage" class="page">
+  <div class="card composer">
+    <div class="composer-top">
+      <img id="composerAvatar" class="avatar" src="" alt="">
+      <input id="composerText" placeholder="আপনার মনে কী আছে?">
+    </div>
+<div class="composer-tools">
+      <button class="tool" id="postBtn">📝 পোস্ট করুন</button>
+    </div>
+    <div class="small">ℹ️ আপাতত শুধু লেখা পোস্ট করা যাবে। ছবি/ভিডিও Storage চালু হলে যোগ হবে।</div>
+  </div>
+  <div id="feedList"></div>
+</main>
+
+<section id="profilePage" class="page hidden">
+  <div class="card">
+    <div class="profile-cover">
+      <img id="coverImage" class="cover-img" src="" alt="">
+      <span class="soft cover-edit">Storage চালু হলে কভার ছবি যোগ হবে</span>
+    </div>
+    <div class="profile-main">
+      <img id="profileAvatar" class="profile-avatar" src="" alt="">
+      <div class="profile-name" id="profileName"></div>
+      <div class="small" id="profilePhone"></div>
+      <div class="stats"><span class="stat"><b id="followerCount">0</b> Followers</span><span class="stat"><b id="followingCount">0</b> Following</span></div>
+      <div class="tabs"><button id="editProfileBtn">প্রোফাইল এডিট</button><button id="myPostsBtn">আমার পোস্ট</button></div>
+    </div>
+  </div>
+  <div id="profileEditCard" class="card pad hidden">
+    <div class="field"><label>নাম</label><input id="editName"></div>
+    <div class="field"><label>ফোন</label><input id="editPhone"></div>
+    <div class="field"><label>বায়ো</label><textarea id="editBio" rows="3"></textarea></div>
+    <button class="green" id="saveProfileBtn">সংরক্ষণ</button>
+  </div>
+</section>
+
+<section id="paymentPage" class="page hidden">
+  <div class="card pad">
+    <h2 class="section-title">💳 সংগঠনের পেমেন্ট</h2>
+    <div class="msg">বিকাশ অথবা নগদে টাকা পাঠিয়ে নিচের ফর্মে Transaction ID ও প্রয়োজন হলে রসিদ দিন। Admin যাচাই করার পর পেমেন্ট Approved হবে।</div>
+
+    <div class="payment-methods">
+      <div class="pay-option active" id="bkashOption">
+        <b>বিকাশ</b><div class="pay-number" id="bkashNumber">01846361212</div>
+        <div class="small">Send Money</div>
+      </div>
+      <div class="pay-option" id="nagadOption">
+        <b>নগদ</b><div class="pay-number" id="nagadNumber">01780517302</div>
+        <div class="small">Send Money</div>
+      </div>
+    </div>
+
+    <div class="field"><label>চাঁদার মাস</label><select id="chandaMonth"><option value="0">জানুয়ারি</option><option value="1">ফেব্রুয়ারি</option><option value="2">মার্চ</option><option value="3">এপ্রিল</option><option value="4">মে</option><option value="5">জুন</option><option value="6">জুলাই</option><option value="7">আগস্ট</option><option value="8">সেপ্টেম্বর</option><option value="9">অক্টোবর</option><option value="10">নভেম্বর</option><option value="11">ডিসেম্বর</option></select></div>
+    <div class="field"><label>চাঁদার বছর</label><input id="chandaYear" type="number" min="2000" max="2100" value="2026"></div>
+    <div class="field"><label>চাঁদার পরিমাণ</label><input id="paymentAmount" type="number" min="1" placeholder="500"></div>
+    <div class="field"><label>Transaction ID / TrxID</label><input id="paymentTrx" placeholder="যেমন: 8A7B6C5D"></div>
+    <div class="small">রসিদ আপলোড আপাতত বন্ধ। TrxID দিয়ে জমা দিন; অ্যাডমিন মূল বিকাশ/নগদ লেনদেন মিলিয়ে যাচাই করবেন।</div>
+    <button class="green" id="submitPaymentBtn">পেমেন্ট জমা দিন</button>
+  </div>
+
+  <div class="card pad">
+    <h3 class="section-title">📋 আমার পেমেন্টের তালিকা</h3>
+    <div id="myPayments"><div class="empty">পেমেন্টের তথ্য লোড হচ্ছে...</div></div>
+  </div>
+
+  <div class="card pad">
+    <h3 class="section-title">📅 ১২ মাসের সদস্যভিত্তিক চাঁদার হিসাব</h3>
+    <div class="field"><label>হিসাবের বছর</label><input id="ledgerYear" type="number" min="2000" max="2100" value="2026"></div>
+    <div class="small">প্রতিটি সদস্যের ১২ মাসের চাঁদার পরিমাণ দেখা যাবে। অ্যাডমিন মাসভিত্তিক পরিমাণ সম্পাদনা করে সংরক্ষণ করতে পারবেন। অনুমোদিত পেমেন্ট আলাদাভাবে জমার হিসাবে যোগ হবে।</div><button class="soft" id="refreshLedgerBtn" type="button">চাঁদার হিসাব আপডেট করুন</button>
+    <div id="ledgerSummary" style="margin-top:12px"></div>
+    <div id="monthlyLedger" style="margin-top:12px"></div>
+    <div id="ledgerDetails" style="margin-top:12px"></div>
+  </div>
+  <div class="card pad hidden" id="expenseEntryCard">
+    <h3 class="section-title">➖ নতুন খরচ যোগ করুন (শুধু অ্যাডমিন)</h3>
+    <div class="field"><label>খরচের বিবরণ</label><input id="expenseTitle" placeholder="যেমন: অসহায় পরিবারকে সহায়তা"></div>
+    <div class="field"><label>টাকার পরিমাণ</label><input id="expenseAmount" type="number" min="1" step="1" placeholder="1000"></div>
+    <div class="field"><label>তারিখ</label><input id="expenseDate" type="date"></div>
+    <div class="field"><label>বিস্তারিত (ঐচ্ছিক)</label><textarea id="expenseNote" rows="2" placeholder="খরচের বিস্তারিত"></textarea></div>
+    <button class="green" id="saveExpenseBtn" type="button">খরচ সংরক্ষণ করুন</button>
+  </div>
+</section>
+
+<section id="donorPage" class="page hidden">
+  <div class="card pad"><h2 class="section-title">🩸 Blood Donor</h2>
+    <div class="field"><label>রক্তের গ্রুপ</label><select id="bloodGroup"><option value="">নির্বাচন করুন</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+    <div class="field"><label>ফোন</label><input id="donorPhone" placeholder="01XXXXXXXXX"></div>
+    <button class="green" id="registerDonorBtn">ডোনার হিসেবে যুক্ত হোন</button>
+  </div>
+  <div class="card pad"><h3 class="section-title">ডোনার তালিকা</h3><div id="donorList"></div></div>
+</section>
+
+<section id="noticePage" class="page hidden">
+  <div class="card pad"><h2 class="section-title">📢 নোটিশ</h2><div id="noticeList"></div></div>
+</section>
+
+<section id="chatPage" class="page hidden">
+  <div class="card pad">
+    <h2 class="section-title">✉️ ব্যক্তিগত ইনবক্স</h2>
+    <div class="small" style="margin-bottom:10px">সদস্য তালিকা থেকে কাউকে নির্বাচন করে ব্যক্তিগতভাবে মেসেজ পাঠান।</div>
+    <div id="privateInboxHint" class="empty">কোনো সদস্যের কার্ড থেকে “মেসেজ” চাপুন।</div>
+    <div id="privateConversation" class="hidden">
+      <div class="private-head"><button id="privateBackBtn">← ফিরে যান</button><b id="privateChatName">ব্যক্তিগত চ্যাট</b></div>
+      <div id="privateThread" class="private-thread"></div>
+      <div class="private-compose"><input id="privateMessageText" placeholder="ব্যক্তিগত মেসেজ লিখুন..."><button class="primary" id="sendPrivateMessageBtn">পাঠান</button></div>
+    </div>
+  </div>
+  <div class="card pad">
+    <h3 class="section-title">💬 গ্রুপ চ্যাট</h3>
+    <div id="chatList" class="chat-list"></div>
+    <div class="chat-compose"><input id="chatText" placeholder="গ্রুপে মেসেজ লিখুন..."><button class="primary" id="sendChatBtn">পাঠান</button></div>
+  </div>
+</section>
+
+<section id="peoplePage" class="page hidden">
+  <div class="card pad"><h2 class="section-title">👥 সদস্য</h2><input id="memberSearch" placeholder="সদস্য খুঁজুন..."></div>
+  <div id="memberList"></div>
+</section>
+
+<section id="adminPage" class="page hidden">
+  <div class="card pad">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <h2 class="section-title" style="margin:0">⚡ Admin Super Power</h2>
+      <span class="admin-badge">✓ VERIFIED ADMIN</span>
+    </div>
+    <p class="small">শুধু Admin UID-ভিত্তিক অনুমোদিত অ্যাকাউন্ট এই অংশ ব্যবহার করতে পারবে।</p>
+  </div>
+
+  <div class="grid">
+    <div class="stat-card"><div class="small">মোট সদস্য</div><div class="big" id="adminMembers">0</div></div>
+    <div class="stat-card"><div class="small">মোট Approved Payment</div><div class="big">৳<span id="adminApprovedTotal">0</span></div></div>
+    <div class="stat-card"><div class="small">Pending Payment</div><div class="big" id="adminPending">0</div></div>
+    <div class="stat-card"><div class="small">মোট Donor</div><div class="big" id="adminDonors">0</div></div>
+  </div>
+
+  <div class="card pad">
+    <h3 class="section-title">💳 Payment Management</h3>
+    <div id="adminPayments"></div>
+  </div>
+
+  <div class="card pad">
+    <h3 class="section-title">📢 নতুন নোটিশ</h3>
+    <textarea id="noticeText" rows="4" placeholder="নোটিশ লিখুন..."></textarea>
+    <button class="green" style="margin-top:8px" id="publishNoticeBtn">নোটিশ প্রকাশ</button>
+  </div>
+
+  <div class="card pad">
+    <h3 class="section-title">📝 নতুন পোস্ট</h3>
+    <textarea id="adminPostText" rows="4" placeholder="Admin announcement/post..."></textarea>
+    <button class="primary" style="margin-top:8px" id="adminPostBtn">পোস্ট করুন</button>
+  </div>
+</section>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <button data-page="homePage" class="active"><i>🏠</i>হোম</button>
+    <button data-page="peoplePage"><i>👥</i>সদস্য</button>
+    <button data-page="paymentPage"><i>💳</i>পেমেন্ট</button>
+    <button data-page="donorPage"><i>🩸</i>ডোনার</button>
+    <button data-page="chatPage"><i>💬</i>চ্যাট</button>
+    <button data-page="profilePage"><i>👤</i>প্রোফাইল</button>
+  </div>
+</nav>
+</div>
+
+<script>
+const firebaseConfig={
+ apiKey:"AIzaSyCXRWUaM58EcL4Z2sRtYxb8UOYvufE0ThM",
+ authDomain:"debrajpur-organization.firebaseapp.com",
+ projectId:"debrajpur-organization",
+ storageBucket:"debrajpur-organization.firebasestorage.app",
+ messagingSenderId:"588510767760",
+ appId:"1:588510767760:web:72a86ea1eb500e187c4615",
+ measurementId:"G-X728RCVYZD"
+};
+const ADMIN_UID="5gTPF3QgFXQe1jzu4SRbIUqaVLH3";
+const ADMIN_FALLBACK_NAME="ইমটি কাওসার হোসাইন";
+
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(), db=firebase.firestore();
+
+let currentUser=null,currentProfile=null,isAdmin=false,currentPaymentMethod="bkash";
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+const fmt=d=>{if(!d)return ""; const x=d.toDate?d.toDate():new Date(d); return x.toLocaleString("bn-BD",{day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit"});}
+const avatar=()=>currentProfile?.photoUrl||"https://ui-avatars.com/api/?name="+encodeURIComponent(currentProfile?.name||"Member")+"&background=1877f2&color=fff";
+
+function verified(uid){return uid===ADMIN_UID?'<span class="verified" title="Verified Admin">✓</span>':'';}
+function authMessage(t,error=false){$("authMsg").innerHTML=t?`<div class="msg ${error?"error":""}">${esc(t)}</div>`:"";}
+function page(id){
+ document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
+ $(id).classList.remove("hidden");
+ document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===id));
+ if(id==="homePage")loadPosts();
+ if(id==="profilePage")loadProfile();
+ if(id==="paymentPage"){loadMyPayments();loadMonthlyLedger();$("expenseEntryCard").classList.toggle("hidden",!isAdmin);}
+ if(id==="donorPage")loadDonors();
+ if(id==="noticePage")loadNotices();
+ if(id==="chatPage")loadChat();
+ if(id==="peoplePage")loadMembers();
+ if(id==="adminPage"&&isAdmin)loadAdmin();
+}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>page(b.dataset.page));
+const drawer=$("sideDrawer"),drawerOverlay=$("drawerOverlay");
+function toggleDrawer(force){
+ const open=typeof force==="boolean"?force:!drawer.classList.contains("open");
+ drawer.classList.toggle("open",open);drawerOverlay.classList.toggle("open",open);
+}
+$("drawerOpen").onclick=()=>toggleDrawer(true);
+$("drawerClose").onclick=()=>toggleDrawer(false);
+drawerOverlay.onclick=()=>toggleDrawer(false);
+document.querySelectorAll("[data-drawer-page]").forEach(b=>b.onclick=()=>{
+ const target=b.dataset.drawerPage;
+ if(target==="adminPage"&&!isAdmin){alert("এই অংশটি শুধু Admin ব্যবহার করতে পারবেন।");return;}
+ page(target);toggleDrawer(false);
+});
+
+$("showRegister").onclick=()=>{$("loginBox").classList.add("hidden");$("registerBox").classList.remove("hidden");authMessage("")};
+$("showLogin").onclick=()=>{$("registerBox").classList.add("hidden");$("loginBox").classList.remove("hidden");authMessage("")};
+
+$("loginBtn").onclick=async()=>{
+ authMessage("লগইন হচ্ছে...");
+ try{await auth.signInWithEmailAndPassword($("loginEmail").value.trim(),$("loginPassword").value);authMessage("");}
+ catch(e){authMessage(e.message,true);}
+};
+$("registerBtn").onclick=async()=>{
+ const name=$("regName").value.trim(),phone=$("regPhone").value.trim(),email=$("regEmail").value.trim(),pass=$("regPassword").value;
+ if(!name||!email||pass.length<6){authMessage("নাম, ইমেইল এবং কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।",true);return;}
+ try{
+  const c=await auth.createUserWithEmailAndPassword(email,pass);
+  await db.collection("users").doc(c.user.uid).set({name,phone,email,role:"member",createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+  authMessage("");
+ }catch(e){authMessage(e.message,true);}
+};
+$("resetBtn").onclick=async()=>{
+ const email=$("loginEmail").value.trim();
+ if(!email){authMessage("আগে আপনার ইমেইল লিখুন।",true);return;}
+ try{await auth.sendPasswordResetEmail(email);authMessage("পাসওয়ার্ড রিসেট ইমেইল পাঠানো হয়েছে।");}catch(e){authMessage(e.message,true);}
+};
+$("logoutBtn").onclick=()=>auth.signOut();
+
+auth.onAuthStateChanged(async u=>{
+ currentUser=u;
+ if(!u){$("authSection").classList.remove("hidden");$("appSection").classList.add("hidden");return;}
+ $("authSection").classList.add("hidden");$("appSection").classList.remove("hidden");
+ isAdmin=u.uid===ADMIN_UID;
+ const snap=await db.collection("users").doc(u.uid).get();
+ currentProfile=snap.exists?snap.data():{name:u.email,phone:"",email:u.email};
+ if(!snap.exists)await db.collection("users").doc(u.uid).set({name:u.email,email:u.email,role:"member",createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+ $("composerAvatar").src=avatar();
+ $("profileName").innerHTML=esc(currentProfile.name||u.email)+verified(u.uid);
+ $("profilePhone").textContent=currentProfile.phone||u.email;
+ $("orgLogo").src=(await db.collection("settings").doc("organization").get()).data()?.logoUrl||"https://ui-avatars.com/api/?name=DMKO&background=159447&color=fff";
+ page("homePage");
+ if(isAdmin){document.querySelector("[data-page='profilePage']").title="Admin ✓";$("drawerAdminLink").classList.remove("hidden");}else{$("drawerAdminLink").classList.add("hidden");}
+ loadProfile();loadPosts();
+});
+
+
+$("postBtn").onclick=async()=>{
+ if(!currentUser)return;
+ const text=$("composerText").value.trim();
+ if(!text){alert("পোস্টের লেখা লিখুন।");return;}
+ const btn=$("postBtn");btn.disabled=true;btn.textContent="পোস্ট হচ্ছে...";
+ try{
+  await db.collection("posts").add({text,uid:currentUser.uid,author:currentProfile.name||currentUser.email,mediaUrls:[],mediaType:"",likeCount:0,commentCount:0,shareCount:0,pinned:false,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+  $("composerText").value="";loadPosts();
+ }catch(e){alert("পোস্ট করা যায়নি: "+e.message);}
+ btn.disabled=false;btn.textContent="📝 পোস্ট করুন";
+};
+
+async function loadPosts(){
+ const box=$("feedList");box.innerHTML='<div class="empty">পোস্ট লোড হচ্ছে...</div>';
+ let snap;
+ try{snap=await db.collection("posts").orderBy("createdAt","desc").limit(30).get();}
+ catch(e){box.innerHTML='<div class="empty">পোস্ট লোড করা যায়নি। Firestore index/rules দেখুন।</div>';return;}
+ if(snap.empty){box.innerHTML='<div class="card empty">এখনও কোনো পোস্ট নেই। প্রথম পোস্টটি আপনি করুন।</div>';return;}
+ box.innerHTML="";
+ for(const doc of snap.docs) await renderPost(doc,box);
+}
+
+async function renderPost(doc,box){
+ const p=doc.data(),id=doc.id;
+ const reactSnap=await db.collection("posts").doc(id).collection("reactions").get();
+ let likes=0,loves=0,myReact="";
+ reactSnap.forEach(r=>{if(r.data().type==="love")loves++;else likes++;if(r.id===currentUser.uid)myReact=r.data().type;});
+ const comments=await db.collection("posts").doc(id).collection("comments").orderBy("createdAt","asc").limit(10).get();
+ let commentsHtml="";
+ comments.forEach(c=>{
+  const x=c.data();
+  commentsHtml+=`<div class="comment-row"><img class="avatar" style="width:32px;height:32px" src="${esc(x.photoUrl||"https://ui-avatars.com/api/?name="+encodeURIComponent(x.name||"M"))}"><div class="comment-bubble"><div class="comment-name">${esc(x.name)}${verified(x.uid)}</div><div class="comment-text">${esc(x.text)}</div></div></div>`;
+ });
+ let media="";
+ if(p.mediaType==="video"&&p.mediaUrls?.[0]) media=`<video class="media" src="${esc(p.mediaUrls[0])}" controls></video>`;
+ else if(p.mediaUrls?.length) media=`<div class="gallery">${p.mediaUrls.map(u=>`<img src="${esc(u)}" alt="post image">`).join("")}</div>`;
+ const canManage=isAdmin||p.uid===currentUser.uid;
+ const card=document.createElement("div");card.className="card";
+ card.innerHTML=`
+ <div class="post-head">
+   <img class="avatar" src="${esc(p.photoUrl||"https://ui-avatars.com/api/?name="+encodeURIComponent(p.author||"Member")+"&background=1877f2&color=fff")}" alt="">
+   <div class="post-meta"><div class="author">${esc(p.author||"Member")}${verified(p.uid)}</div><div class="time">${fmt(p.createdAt)} ${p.pinned?"· 📌 Pinned":""}</div></div>
+   ${canManage?`<button class="post-menu" data-menu="${id}">⋯</button>`:""}
+ </div>
+ <div class="caption">${esc(p.text||"")}</div>
+ ${media}
+ <div class="post-stats"><span>👍 ${likes} &nbsp; ❤️ ${loves}</span><span>${comments.size} মন্তব্য · ${p.shareCount||0} শেয়ার</span></div>
+ <div class="post-actions">
+  <button class="${myReact==="like"?"liked":""}" data-like="${id}">👍 Like</button>
+  <button class="${myReact==="love"?"love":""}" data-love="${id}">❤️ Love</button>
+  <button data-share="${id}">↗ Share</button>
+ </div>
+ <div class="comment-area">
+   <div>${commentsHtml||'<div class="small">এখনও কোনো মন্তব্য নেই।</div>'}</div>
+   <div style="display:flex;gap:7px;margin-top:8px"><input id="comment-${id}" placeholder="মন্তব্য লিখুন..."><button class="soft" data-comment="${id}">পাঠান</button></div>
+ </div>`;
+ box.appendChild(card);
+
+ card.querySelectorAll("[data-like],[data-love]").forEach(b=>b.onclick=()=>react(id,b.dataset.like?"like":"love"));
+ card.querySelector("[data-share]").onclick=()=>sharePost(id,p);
+ card.querySelector("[data-comment]").onclick=()=>addComment(id);
+ if(card.querySelector("[data-menu]"))card.querySelector("[data-menu]").onclick=()=>postMenu(id,p);
+}
+
+async function react(postId,type){
+ const ref=db.collection("posts").doc(postId).collection("reactions").doc(currentUser.uid);
+ const old=await ref.get();
+ if(old.exists&&old.data().type===type)await ref.delete();
+ else await ref.set({type,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+ loadPosts();
+}
+async function addComment(id){
+ const input=$(`comment-${id}`);const text=input.value.trim();if(!text)return;
+ await db.collection("posts").doc(id).collection("comments").add({uid:currentUser.uid,name:currentProfile.name||currentUser.email,photoUrl:currentProfile.photoUrl||"",text,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+ input.value="";loadPosts();
+}
+async function sharePost(id,p){
+ const url=location.href.split("#")[0]+"#post-"+id;
+ try{if(navigator.share)await navigator.share({title:p.author,text:p.text||"দেবরাজপুর মানবিক কল্যাণ সংগঠনের পোস্ট",url});else await navigator.clipboard.writeText(url);alert("পোস্টের লিংক কপি/শেয়ার হয়েছে।");}
+ catch(e){}
+ try{await db.collection("posts").doc(id).update({shareCount:firebase.firestore.FieldValue.increment(1)});}catch(e){}
+}
+async function postMenu(id,p){
+ let action=prompt("অ্যাকশন লিখুন: edit / delete / pin");
+ if(!action)return;
+ if(action==="delete"&&(isAdmin||p.uid===currentUser.uid)){await db.collection("posts").doc(id).delete();loadPosts();}
+ else if(action==="edit"&&(isAdmin||p.uid===currentUser.uid)){const t=prompt("নতুন লেখা",p.text||"");if(t!==null){await db.collection("posts").doc(id).update({text:t,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});loadPosts();}}
+ else if(action==="pin"&&isAdmin){await db.collection("posts").doc(id).update({pinned:!p.pinned});loadPosts();}
+}
+
+async function loadProfile(){
+ if(!currentProfile)return;
+ $("profileAvatar").src=avatar();$("profileName").innerHTML=esc(currentProfile.name||currentUser.email)+verified(currentUser.uid);
+ $("profilePhone").textContent=currentProfile.phone||currentUser.email;
+ $("coverImage").src=currentProfile.coverUrl||"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=70";
+ const [followers,following]=await Promise.all([
+  db.collection("users").doc(currentUser.uid).collection("followers").get(),
+  db.collection("users").doc(currentUser.uid).collection("following").get()
+ ]);
+ $("followerCount").textContent=followers.size;$("followingCount").textContent=following.size;
+}
+$("editProfileBtn").onclick=()=>{
+ $("profileEditCard").classList.toggle("hidden");
+ $("editName").value=currentProfile.name||"";$("editPhone").value=currentProfile.phone||"";$("editBio").value=currentProfile.bio||"";
+};
+$("saveProfileBtn").onclick=async()=>{
+ await db.collection("users").doc(currentUser.uid).set({name:$("editName").value.trim(),phone:$("editPhone").value.trim()},{merge:true});
+ const s=await db.collection("users").doc(currentUser.uid).get();currentProfile=s.data();$("profileEditCard").classList.add("hidden");loadProfile();$("composerAvatar").src=avatar();
+};
+async function loadMyPayments(){
+ const box=$("myPayments");
+ if(!box||!currentUser)return;
+ box.innerHTML='<div class="empty">লোড হচ্ছে...</div>';
+ try{
+  const snap=await db.collection("payments").where("uid","==",currentUser.uid).get();
+  const arr=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  if(!arr.length){box.innerHTML='<div class="empty">আপনার কোনো পেমেন্ট রেকর্ড নেই।</div>';return;}
+  box.innerHTML=arr.map(p=>`<div class="stat-card" style="margin-bottom:8px">
+   <div style="display:flex;justify-content:space-between;gap:8px"><b>${money(p.amount)}</b><span class="status ${p.status==="approved"?"approved":p.status==="rejected"?"rejected":"pending"}">${p.status==="approved"?"অনুমোদিত":p.status==="rejected"?"বাতিল":"অপেক্ষমাণ"}</span></div>
+   <div class="small">${esc(p.paymentFor||"মাসিক চাঁদা")} · ${esc(p.method||"")} · TrxID: ${esc(p.trxId||"")}</div><div class="small">${fmt(p.createdAt)}</div>
+  </div>`).join("");
+ }catch(e){console.error("loadMyPayments",e);box.innerHTML=`<div class="msg error">পেমেন্ট লোড করা যায়নি: ${esc(e.message)}</div>`;}
+}
+
+
+const ledgerMonthsBn=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+const money=n=>"৳"+Number(n||0).toLocaleString("bn-BD");
+function recordDate(value){
+ if(!value)return null;
+ if(typeof value.toDate==="function")return value.toDate();
+ const d=new Date(value);return Number.isNaN(d.getTime())?null:d;
+}
+async function loadMonthlyLedger(){
+ const summary=$("ledgerSummary"),list=$("monthlyLedger"),details=$("ledgerDetails");
+ if(!summary||!list||!details||!currentUser)return;
+ const year=Number($("ledgerYear").value)||new Date().getFullYear();
+ summary.innerHTML='<div class="empty">সদস্যভিত্তিক চাঁদার হিসাব লোড হচ্ছে...</div>';list.innerHTML="";details.innerHTML="";
+ try{
+  const [usersSnap,duesSnap]=await Promise.all([
+   db.collection("users").get(),db.collection("monthlyDues").where("year","==",year).get()
+  ]);
+  const users=usersSnap.docs.map(d=>({uid:d.id,...d.data()})).sort((a,b)=>String(a.name||a.email||"").localeCompare(String(b.name||b.email||""),"bn"));
+  const duesByUid={};duesSnap.forEach(d=>{const x=d.data();duesByUid[x.uid]=x;});
+  const monthTotals=Array(12).fill(0),paidTotals=Array(12).fill(0);
+  users.forEach(u=>{
+   const saved=duesByUid[u.uid]||{};const months=saved.months||{},paid=saved.paidMonths||{};
+   u.monthAmounts=Array.from({length:12},(_,m)=>Number(months[m]??months[String(m)]??0)||0);
+   u.paidAmounts=Array.from({length:12},(_,m)=>Number(paid[m]??paid[String(m)]??0)||0);
+   u.monthAmounts.forEach((v,m)=>monthTotals[m]+=v);u.paidAmounts.forEach((v,m)=>paidTotals[m]+=v);
+  });
+  const grand=monthTotals.reduce((a,b)=>a+b,0),paidGrand=paidTotals.reduce((a,b)=>a+b,0);
+  summary.innerHTML=`<div class="ledger-total"><div class="stat-card"><span class="small">বছরের নির্ধারিত চাঁদা</span><div class="big">${money(grand)}</div></div><div class="stat-card"><span class="small">অনুমোদিত জমা</span><div class="big">${money(paidGrand)}</div></div><div class="stat-card"><span class="small">মোট সদস্য</span><div class="big">${users.length.toLocaleString("bn-BD")}</div></div></div>`;
+  list.innerHTML=`<div class="small" style="margin:10px 0">প্রতি ঘরে নির্ধারিত চাঁদার পরিমাণ দেখানো হয়েছে। নিচে অনুমোদিত জমার পরিমাণও দেখা যাবে। অ্যাডমিন ঘরে টাকা লিখে সংরক্ষণ করতে পারবেন।</div>
+   <div class="table-wrap"><table class="table dues-table"><thead><tr><th>সদস্য</th>${ledgerMonthsBn.map(m=>`<th>${m}</th>`).join("")}<th>মোট চাঁদা</th>${isAdmin?'<th>সংরক্ষণ</th>':''}</tr></thead><tbody>
+   ${users.map(u=>`<tr><td><b>${esc(u.name||u.email||"সদস্য")}</b><div class="small">${esc(u.phone||"")}</div></td>${u.monthAmounts.map((v,m)=>`<td>${isAdmin?`<input class="dues-input" type="number" min="0" step="1" data-dues-uid="${esc(u.uid)}" data-dues-month="${m}" value="${v||""}" placeholder="০">`:`<b>${money(v)}</b>`}<div class="small" style="white-space:nowrap">জমা: ${money(u.paidAmounts[m])}</div></td>`).join("")}<td><b>${money(u.monthAmounts.reduce((a,b)=>a+b,0))}</b><div class="small">জমা: ${money(u.paidAmounts.reduce((a,b)=>a+b,0))}</div></td>${isAdmin?`<td><button class="green" type="button" data-save-dues="${esc(u.uid)}">সেভ</button></td>`:''}</tr>`).join("")}
+   </tbody></table></div>`;
+  if(isAdmin){
+   document.querySelectorAll("[data-save-dues]").forEach(btn=>btn.onclick=async()=>{
+    const uid=btn.dataset.saveDues,member=users.find(x=>x.uid===uid);if(!member)return;
+    const months={};document.querySelectorAll(`[data-dues-uid="${CSS.escape(uid)}"]`).forEach(inp=>{months[inp.dataset.duesMonth]=Math.max(0,Number(inp.value)||0);});
+    btn.disabled=true;btn.textContent="সেভ হচ্ছে...";
+    try{await db.collection("monthlyDues").doc(`${year}_${uid}`).set({uid,name:member.name||member.email||"সদস্য",year,months,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:currentUser.uid},{merge:true});alert("১২ মাসের চাঁদার পরিমাণ সংরক্ষণ হয়েছে।");await loadMonthlyLedger();}
+    catch(e){alert("সংরক্ষণ হয়নি: "+e.message);btn.disabled=false;btn.textContent="সেভ";}
+   });
+  }
+  details.innerHTML=`<div class="grid" style="margin-top:12px">${ledgerMonthsBn.map((m,i)=>`<div class="stat-card"><b style="color:var(--green2)">${m} ${year}</b><div class="small">নির্ধারিত চাঁদা</div><div class="big">${money(monthTotals[i])}</div><div class="small">অনুমোদিত জমা: ${money(paidTotals[i])}</div></div>`).join("")}</div>`;
+ }catch(e){summary.innerHTML=`<div class="msg error">চাঁদার হিসাব লোড করা যায়নি: ${esc(e.message)}<br>Firestore Rules-এ users এবং monthlyDues পড়ার অনুমতি পরীক্ষা করুন।</div>`;}
+}
+$("refreshLedgerBtn").onclick=loadMonthlyLedger;
+$("ledgerYear").value=String(new Date().getFullYear());
+$("chandaYear").value=String(new Date().getFullYear());
+$("chandaMonth").value=String(new Date().getMonth());
+$("expenseDate").value=new Date().toISOString().slice(0,10);
+$("saveExpenseBtn").onclick=async()=>{
+ if(!isAdmin){alert("শুধু অ্যাডমিন খরচ যোগ করতে পারবেন।");return;}
+ const title=$("expenseTitle").value.trim(),amount=Number($("expenseAmount").value),dateValue=$("expenseDate").value,note=$("expenseNote").value.trim();
+ if(!title||!Number.isFinite(amount)||amount<=0||!dateValue){alert("খরচের বিবরণ, সঠিক টাকা ও তারিখ দিন।");return;}
+ const btn=$("saveExpenseBtn");btn.disabled=true;
+ try{
+  const expenseDate=new Date(dateValue+"T12:00:00");
+  await db.collection("expenses").add({title,amount,note,expenseDate:firebase.firestore.Timestamp.fromDate(expenseDate),createdAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:currentUser.uid});
+  $("expenseTitle").value="";$("expenseAmount").value="";$("expenseDate").value="";$("expenseNote").value="";
+  alert("খরচের হিসাব সংরক্ষণ হয়েছে।");await loadMonthlyLedger();
+ }catch(e){alert("খরচ সংরক্ষণ হয়নি: "+e.message);}
+ btn.disabled=false;
+};
+
+$("bkashOption").onclick=()=>{currentPaymentMethod="bkash";$("bkashOption").classList.add("active");$("nagadOption").classList.remove("active")};
+$("nagadOption").onclick=()=>{currentPaymentMethod="nagad";$("nagadOption").classList.add("active");$("bkashOption").classList.remove("active")};
+
+$("submitPaymentBtn").onclick=async()=>{
+ const chandaMonth=Number($("chandaMonth").value),chandaYear=Number($("chandaYear").value),paymentFor=`মাসিক চাঁদা — ${ledgerMonthsBn[chandaMonth]} ${chandaYear}`,amount=Number($("paymentAmount").value),trxId=$("paymentTrx").value.trim();
+ if(!Number.isInteger(chandaYear)||chandaYear<2000||chandaYear>2100||!amount||!trxId){alert("চাঁদার বছর, সঠিক পরিমাণ এবং Transaction ID দিন।");return;}
+ const btn=$("submitPaymentBtn");btn.disabled=true;btn.textContent="জমা হচ্ছে...";
+ try{
+  await db.collection("payments").add({
+   uid:currentUser.uid,name:currentProfile.name||currentUser.email,email:currentUser.email,
+   method:currentPaymentMethod,paymentFor,chandaType:"monthly",chandaMonth,chandaYear,amount,trxId,status:"pending",
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  alert("পেমেন্ট জমা হয়েছে। Admin যাচাই করার পর Approved হবে।");
+  $("paymentAmount").value="";$("paymentTrx").value="";
+  await loadMyPayments();
+ }catch(e){alert("পেমেন্ট জমা দেওয়া যায়নি: "+e.message);}
+ btn.disabled=false;btn.textContent="পেমেন্ট জমা দিন";
+};
+
+async function loadAdmin(){
+ const users=await db.collection("users").get(),donors=await db.collection("donors").get(),payments=await db.collection("payments").get();
+ $("adminMembers").textContent=users.size;$("adminDonors").textContent=donors.size;
+ let approved=0,pending=0;
+ payments.forEach(d=>{const p=d.data();if(p.status==="approved")approved+=Number(p.amount||0);if(p.status==="pending")pending++;});
+ $("adminApprovedTotal").textContent=approved.toLocaleString("bn-BD");$("adminPending").textContent=pending;
+ const rows=payments.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+ $("adminPayments").innerHTML=rows.length?`<div class="table-wrap"><table class="table"><tr><th>সদস্য</th><th>টাকা</th><th>মাধ্যম</th><th>TrxID</th><th>স্ট্যাটাস</th><th>Action</th></tr>${rows.map(p=>`<tr>
+ <td>${esc(p.name)}</td><td>৳${esc(p.amount)}</td><td>${esc(p.method)}</td><td>${esc(p.trxId)}</td>
+ <td><span class="status ${p.status==="approved"?"approved":p.status==="rejected"?"rejected":"pending"}">${esc(p.status)}</span></td>
+ <td>${p.status==="pending"?`<button class="green" data-approve="${p.id}">Approve</button> <button class="danger" data-reject="${p.id}">Reject</button>`:""}</td>
+ </tr>`).join("")}</table></div>`:'<div class="empty">কোনো payment নেই।</div>';
+ document.querySelectorAll("[data-approve]").forEach(b=>b.onclick=async()=>{
+  if(!isAdmin)return;const paymentRef=db.collection("payments").doc(b.dataset.approve);b.disabled=true;
+  try{
+   await db.runTransaction(async tx=>{
+    const paymentSnap=await tx.get(paymentRef);if(!paymentSnap.exists)throw new Error("পেমেন্ট পাওয়া যায়নি।");
+    const p=paymentSnap.data();if(p.status!=="pending")throw new Error("এই পেমেন্ট আগে যাচাই করা হয়েছে।");
+    if(p.chandaType!=="monthly"||!p.uid)throw new Error("পেমেন্টের মাসিক চাঁদার তথ্য সঠিক নয়।");
+    const year=Number(p.chandaYear),month=Number(p.chandaMonth),amount=Number(p.amount);
+    if(!Number.isInteger(year)||year<2000||year>2100||!Number.isInteger(month)||month<0||month>11||!Number.isFinite(amount)||amount<=0)throw new Error("পেমেন্টের বছর, মাস বা টাকা সঠিক নয়।");
+    const duesRef=db.collection("monthlyDues").doc(`${year}_${p.uid}`),duesSnap=await tx.get(duesRef);
+    const old=duesSnap.exists?duesSnap.data():{},paidMonths={...(old.paidMonths||{})};
+    paidMonths[String(month)]=(Number(paidMonths[String(month)])||0)+amount;
+    tx.set(duesRef,{uid:p.uid,name:p.name||"সদস্য",year,paidMonths,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:currentUser.uid},{merge:true});
+    tx.update(paymentRef,{status:"approved",reviewedBy:currentUser.uid,reviewedAt:firebase.firestore.FieldValue.serverTimestamp()});
+   });
+   alert("পেমেন্ট অনুমোদন হয়েছে এবং জমার হিসাবে যোগ হয়েছে।");await loadAdmin();await loadMonthlyLedger();await loadMyPayments();
+  }catch(e){alert("অনুমোদন করা যায়নি: "+e.message);b.disabled=false;}
+ });
+ document.querySelectorAll("[data-reject]").forEach(b=>b.onclick=async()=>{
+  if(!isAdmin)return;const paymentRef=db.collection("payments").doc(b.dataset.reject);b.disabled=true;
+  try{await db.runTransaction(async tx=>{const snap=await tx.get(paymentRef);if(!snap.exists)throw new Error("পেমেন্ট পাওয়া যায়নি।");if(snap.data().status!=="pending")throw new Error("এই পেমেন্ট আগে যাচাই করা হয়েছে।");tx.update(paymentRef,{status:"rejected",reviewedBy:currentUser.uid,reviewedAt:firebase.firestore.FieldValue.serverTimestamp()});});await loadAdmin();await loadMyPayments();}
+  catch(e){alert("বাতিল করা যায়নি: "+e.message);b.disabled=false;}
+ });
+}
+
+$("publishNoticeBtn").onclick=async()=>{
+ const text=$("noticeText").value.trim();if(!text)return;
+ await db.collection("notices").add({text,author:currentProfile.name,uid:currentUser.uid,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+ $("noticeText").value="";alert("নোটিশ প্রকাশ হয়েছে।");
+};
+$("adminPostBtn").onclick=async()=>{
+ const text=$("adminPostText").value.trim();if(!text)return;
+ await db.collection("posts").add({text,uid:currentUser.uid,author:currentProfile.name||ADMIN_FALLBACK_NAME,mediaUrls:[],mediaType:"",likeCount:0,commentCount:0,shareCount:0,pinned:true,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+ $("adminPostText").value="";alert("Admin post প্রকাশ হয়েছে।");
+};
+
+async function loadNotices(){
+ const snap=await db.collection("notices").orderBy("createdAt","desc").limit(30).get();
+ $("noticeList").innerHTML=snap.empty?'<div class="empty">কোনো নোটিশ নেই।</div>':snap.docs.map(d=>{const n=d.data();return `<div class="card notice"><h3>${esc(n.title||"সংগঠনের নোটিশ")}</h3><p>${esc(n.text)}</p><div class="small" style="margin-top:8px">${fmt(n.createdAt)} · ${esc(n.author||"Admin")}${verified(n.uid)}</div></div>`}).join("");
+}
+async function loadDonors(){
+ const snap=await db.collection("donors").get();
+ $("donorList").innerHTML=snap.empty?'<div class="empty">কোনো ডোনার নেই।</div>':snap.docs.map(d=>{const x=d.data();return `<div class="stat-card" style="margin-bottom:8px"><b>${esc(x.name||"Member")}</b>${verified(x.uid)}<div class="small">🩸 ${esc(x.bloodGroup)} · ${esc(x.phone||"")}</div></div>`}).join("");
+}
+$("registerDonorBtn").onclick=async()=>{
+ const bg=$("bloodGroup").value,ph=$("donorPhone").value.trim();if(!bg||!ph){alert("রক্তের গ্রুপ ও ফোন দিন।");return;}
+ await db.collection("donors").doc(currentUser.uid).set({uid:currentUser.uid,name:currentProfile.name,bloodGroup:bg,phone:ph,consent:true,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+ alert("ডোনার হিসেবে যুক্ত হয়েছেন।");loadDonors();
+};
+let activeConversationId="",activeChatPartnerUid="",activeChatPartnerName="";
+function makeConversationId(uidA,uidB){
+ // Sorting ensures both participants generate exactly the same conversation ID.
+ return [String(uidA),String(uidB)].sort().join("_");
+}
+async function openPrivateChat(partnerUid,partnerName){
+ if(!currentUser||!partnerUid||partnerUid===currentUser.uid)return;
+ activeChatPartnerUid=partnerUid;activeChatPartnerName=partnerName||"সদস্য";
+ activeConversationId=makeConversationId(currentUser.uid,partnerUid);
+ $("privateChatName").textContent=activeChatPartnerName;
+ $("privateInboxHint").classList.add("hidden");
+ $("privateConversation").classList.remove("hidden");
+ page("chatPage");
+ await loadPrivateMessages();
+}
+async function loadPrivateMessages(){
+ if(!activeConversationId)return;
+ const box=$("privateThread");box.innerHTML='<div class="empty">মেসেজ লোড হচ্ছে...</div>';
+ try{
+  const snap=await db.collection("privateMessages").where("conversationId","==",activeConversationId).where("participants","array-contains",currentUser.uid).get();
+  const messages=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.createdAt?.seconds||0)-(b.createdAt?.seconds||0));
+  box.innerHTML=messages.length?messages.map(m=>`<div class="bubble ${m.fromUid===currentUser.uid?"mine":""}"><b>${esc(m.senderName||"সদস্য")}</b><div>${esc(m.text||"")}</div><div class="small">${fmt(m.createdAt)}</div></div>`).join(""):'<div class="empty">এই কথোপকথনে এখনো কোনো মেসেজ নেই।</div>';
+  box.scrollTop=box.scrollHeight;
+ }catch(e){box.innerHTML='<div class="empty">মেসেজ লোড করা যায়নি: '+esc(e.message)+'</div>';}
+}
+$("sendPrivateMessageBtn").onclick=async()=>{
+ const text=$("privateMessageText").value.trim();
+ if(!text||!activeConversationId||!activeChatPartnerUid)return;
+ const btn=$("sendPrivateMessageBtn");btn.disabled=true;
+ try{
+  await db.collection("privateMessages").add({
+   conversationId:activeConversationId,
+   participants:[currentUser.uid,activeChatPartnerUid],
+   fromUid:currentUser.uid,toUid:activeChatPartnerUid,
+   senderName:currentProfile.name||currentUser.email,
+   text,createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  $("privateMessageText").value="";await loadPrivateMessages();
+ }catch(e){alert("মেসেজ পাঠানো যায়নি: "+e.message);}
+ btn.disabled=false;
+};
+$("privateMessageText").addEventListener("keydown",e=>{if(e.key==="Enter")$("sendPrivateMessageBtn").click();});
+$("privateBackBtn").onclick=()=>{
+ activeConversationId="";activeChatPartnerUid="";activeChatPartnerName="";
+ $("privateConversation").classList.add("hidden");$("privateInboxHint").classList.remove("hidden");
+ page("peoplePage");
+};
+
+async function loadChat(){
+ try{const snap=await db.collection("chats").orderBy("createdAt","asc").limit(100).get();
+ $("chatList").innerHTML=snap.empty?'<div class="empty">এখনও কোনো মেসেজ নেই।</div>':snap.docs.map(d=>{const x=d.data();return `<div class="bubble ${x.uid===currentUser.uid?"mine":""}"><b>${esc(x.name||"Member")}${verified(x.uid)}</b><div>${esc(x.text)}</div><div class="small">${fmt(x.createdAt)}</div></div>`}).join("");
+ }catch(e){$("chatList").innerHTML=`<div class="empty">গ্রুপ মেসেজ লোড করা যায়নি: ${esc(e.message)}</div>`;}
+}
+$("sendChatBtn").onclick=async()=>{
+ const text=$("chatText").value.trim();if(!text)return;
+ const btn=$("sendChatBtn");btn.disabled=true;
+ try{await db.collection("chats").add({uid:currentUser.uid,name:currentProfile.name||currentUser.email,text,createdAt:firebase.firestore.FieldValue.serverTimestamp()});$("chatText").value="";await loadChat();}
+ catch(e){alert("গ্রুপ মেসেজ পাঠানো যায়নি: "+e.message);}
+ btn.disabled=false;
+};
+async function loadMembers(){
+ const snap=await db.collection("users").get();
+ renderMembers(snap.docs.map(d=>({id:d.id,...d.data()})));
+}
+function renderMembers(arr){
+ const q=($("memberSearch").value||"").toLowerCase();
+ arr=arr.filter(x=>(x.name||"").toLowerCase().includes(q)||(x.email||"").toLowerCase().includes(q));
+ $("memberList").innerHTML=arr.map(x=>`<div class="card pad"><div style="display:flex;gap:10px;align-items:center">
+ <img class="avatar" src="${esc(x.photoUrl||"https://ui-avatars.com/api/?name="+encodeURIComponent(x.name||"M"))}">
+ <div style="flex:1"><b>${esc(x.name||x.email)}${verified(x.id)}</b><div class="small">${esc(x.phone||"")}</div></div>
+ ${x.id!==currentUser.uid?`<button class="soft" data-follow="${esc(x.id)}">Follow</button> <button class="primary" data-message="${esc(x.id)}" data-name="${esc(x.name||x.email||"সদস্য")}">মেসেজ</button>`:""}
+ </div></div>`).join("")||'<div class="empty">সদস্য পাওয়া যায়নি।</div>';
+}
+$("memberSearch").oninput=loadMembers;
+$("memberList").addEventListener("click",e=>{
+ const b=e.target.closest("[data-message]");if(!b)return;
+ openPrivateChat(b.dataset.message,b.dataset.name||"সদস্য");
+});
+
+async function followUser(uid){
+ await db.collection("users").doc(uid).collection("followers").doc(currentUser.uid).set({uid:currentUser.uid,name:currentProfile.name,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+ await db.collection("users").doc(currentUser.uid).collection("following").doc(uid).set({uid,name:uid,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+ alert("Follow করা হয়েছে।");
+}
+
+$("notifyBtn").onclick=()=>alert("নোটিফিকেশন ফিচার চালু আছে। Like/Comment/Follow notification চাইলে notifications collection-এ record যোগ করা যাবে।");
+
+$("searchInput").onkeydown=e=>{
+ if(e.key==="Enter"){
+  $("memberSearch").value=e.target.value;page("peoplePage");loadMembers();
+ }
+};
+
+</script>
+</body>
+</html>
