@@ -8,7 +8,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-functions-compat.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" referrerpolicy="no-referrer"></script>
 <style>
 :root{--green:#087f5b;--green2:#056347;--blue:#2878e8;--bg:#f3f6f5;--card:#fff;--ink:#172b25;--muted:#718078;--line:#e4ebe7;--red:#d9364f;--gold:#f2b544;--shadow:0 8px 28px #183b2b0c}
@@ -40,25 +40,6 @@
 @media print{body.print-accounts *{visibility:visible!important}body.print-accounts #accountsPage{display:block!important;position:absolute;left:0;top:0;width:100%}body.print-accounts #accountsPage *{visibility:visible!important}body *{visibility:hidden!important}#memberCardPrint,#memberCardPrint *{visibility:visible!important}#memberCardPrint{display:block!important;position:absolute;left:0;top:0;width:100%;padding:20px}#memberCardPrint .member-card{max-width:520px;margin:0 auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}.no-print{display:none!important}}
 @media(max-width:600px){.upgrade-grid{grid-template-columns:1fr 1fr}.member-card-body{gap:8px}.member-card-body>img{width:68px;height:68px}.member-card-data b{font-size:16px}}
 
-
-/* ================= FACEBOOK-LIKE VISUAL REDESIGN ================= */
-:root{--green:#1877f2;--green2:#0866ff;--blue:#1877f2;--bg:#f0f2f5;--card:#fff;--ink:#1c1e21;--muted:#65676b;--line:#e4e6eb;--red:#e41e3f;--gold:#f7b928;--shadow:0 1px 2px rgba(0,0,0,.10)}
-html{scroll-behavior:smooth}body{background:#f0f2f5;color:#1c1e21;font-family:Arial,"Noto Sans Bengali",sans-serif;font-size:15px}
-.topbar{height:58px;background:#fff;position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:12px;padding:0 max(16px,calc((100% - 1320px)/2));border-bottom:1px solid #dddfe2;box-shadow:0 1px 2px #0000000d}
-.brand{gap:9px;min-width:0}.logo{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#e7f3ff}.brand strong{color:#1877f2;font-size:15px;max-width:230px;font-weight:800}
-.top-search{margin-left:8px;margin-right:auto;width:min(280px,28vw);height:40px;border:0;background:#f0f2f5;border-radius:22px;padding:0 16px;outline:none;color:#1c1e21}.top-search:focus,input:focus,textarea:focus,select:focus{outline:2px solid #e7f3ff;border-color:#1877f2}
-.circle{width:40px;height:40px;flex:0 0 40px;border:0;border-radius:50%;background:#e4e6eb;font-size:18px;color:#1c1e21;position:relative}.circle:hover{background:#d8dadf}
-.shell{max-width:1320px;margin:0 auto;padding:18px 18px 100px}.layout{display:grid;grid-template-columns:250px minmax(0,700px);justify-content:center;gap:24px;align-items:start}.side{align-self:start;position:sticky;top:74px;background:transparent;border:0;box-shadow:none;border-radius:0;padding:0;overflow:visible}.side .side-title{font-size:14px;color:#65676b;padding:12px 10px}.side button{width:100%;display:flex;align-items:center;gap:12px;border:0;background:transparent;text-align:left;padding:12px 13px;border-radius:9px;font-weight:700;color:#1c1e21;font-size:15px;min-height:46px}.side button:hover,.side button.active{background:#e4e6eb;color:#1877f2}.side .small{display:block;padding:14px 12px;color:#65676b;border-top:1px solid #dddfe2;margin-top:8px}
-main{min-width:0!important;width:100%}.page-title{font-size:21px;font-weight:800;margin:0 0 14px;color:#1c1e21}.card{background:#fff;border:0;border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.12);margin-bottom:14px;overflow:hidden}.pad{padding:16px}.btn{border:0;border-radius:8px;padding:10px 15px;font-weight:700;background:#e4e6eb;color:#1c1e21;transition:background .15s}.btn:hover{filter:brightness(.97)}.btn.primary{background:#1877f2;color:#fff}.btn.blue{background:#1877f2;color:#fff}.btn.red{background:#ffebe9;color:#b42318}.btn.gold{background:#fff4d6;color:#8a6200}
-input,textarea,select{border:1px solid #ccd0d5;border-radius:8px;background:#fff;color:#1c1e21;padding:11px 12px}input::placeholder,textarea::placeholder{color:#65676b}.auth-wrap{background:linear-gradient(135deg,#e7f3ff,#f0f2f5);padding:22px}.auth-card{border-radius:12px;box-shadow:0 2px 12px #00000018;padding:28px}.auth-card h1{color:#1877f2;font-size:25px}.auth-card .btn.primary{background:#1877f2}
-#homePage .composer{padding:13px 15px;gap:10px;min-height:70px}.composer input{background:#f0f2f5;border:0;border-radius:22px;padding:12px 17px}.composer .btn{border-radius:22px;padding:10px 18px}.avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#e4e6eb}.post-head{padding:14px 16px 7px;gap:11px}.post-author{font-size:15px;font-weight:700;color:#050505}.post-time{font-size:12px;color:#65676b}.post-menu{background:#f0f2f5;color:#65676b}.post-text{font-size:15px;line-height:1.5;padding:8px 16px 14px;color:#1c1e21}.post-stats{padding:9px 16px;color:#65676b;font-size:13px}.post-actions{margin:0 12px;border-top:1px solid #e4e6eb;grid-template-columns:repeat(3,1fr)}.post-actions button{background:#fff;color:#65676b;padding:11px 3px;font-size:14px;border-radius:6px}.post-actions button:hover{background:#f0f2f5}.liked{color:#1877f2!important}.loved{color:#e41e3f!important}.comment-box{border-top:1px solid #e4e6eb;padding:12px 16px}.comment-bubble{background:#f0f2f5;border-radius:16px;color:#1c1e21}.comment-form input{background:#f0f2f5;border:0;border-radius:22px}.comment-form .btn{border-radius:22px}
-.profile-cover{height:300px;background:linear-gradient(120deg,#1877f2,#8ab4f8)}.profile-body{padding:0 22px 20px}.profile-avatar{width:168px;height:168px;border:5px solid #fff;margin-top:-84px}.profile-name{font-size:28px}.profile-stats{border-bottom:1px solid #e4e6eb;padding-bottom:14px}.member{padding:13px 15px}.member:hover{background:#f7f8fa}.metric,.upgrade-stat{background:#f0f2f5;border:0;border-radius:10px}.table th{background:#f0f2f5}.status{font-size:12px}.pay-method{border:1px solid #ccd0d5;border-radius:10px}.pay-method.active{border:2px solid #1877f2;background:#e7f3ff}.notice{padding:15px 16px}.chat-thread{background:#f0f2f5}.bubble{background:#e4e6eb;color:#1c1e21}.bubble.mine{background:#dbeafe}.inbox-row:hover{background:#f0f2f5}
-.bottom{display:none}
-@media(min-width:1100px){.layout{grid-template-columns:250px minmax(0,700px)}.side{max-height:calc(100vh - 85px);overflow:auto}.side::-webkit-scrollbar{width:5px}.side::-webkit-scrollbar-thumb{background:#ccd0d5;border-radius:10px}}
-@media(max-width:760px){.topbar{height:56px;padding:0 10px;gap:8px}.brand{flex:1}.brand strong{font-size:12px;max-width:155px;line-height:1.2}.logo{width:36px;height:36px}.top-search{display:none}.circle{width:36px;height:36px;flex-basis:36px}.shell{padding:9px 8px 86px}.layout{display:block}.side{display:none}.bottom{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:120;background:#fff;border-top:1px solid #dddfe2;justify-content:space-around;align-items:center;padding:5px 2px max(5px,env(safe-area-inset-bottom));box-shadow:0 -1px 4px #0000000c;overflow-x:auto}.bottom button{flex:1;min-width:0;border:0;background:#fff;color:#65676b;font-size:9px;font-weight:700;padding:4px 1px;white-space:nowrap}.bottom button span{display:block;font-size:19px;line-height:24px}.bottom button.active{color:#1877f2}.card{border-radius:9px;margin-bottom:10px}.pad{padding:13px}.profile-cover{height:190px}.profile-avatar{width:112px;height:112px;margin-top:-56px}.profile-name{font-size:22px}.post-head{padding:12px 13px 6px}.post-text{padding:7px 13px 12px}.post-stats{padding:8px 13px}.post-actions{margin:0 8px}.post-actions button{font-size:12px;padding:10px 1px}.comment-box{padding:10px 13px}.composer .btn{padding:9px 12px;font-size:12px}.composer input{font-size:14px}.auth-card{padding:22px 18px}}
-@media(max-width:380px){.brand strong{max-width:120px}.bottom button{font-size:8px}.bottom button span{font-size:17px}.post-actions button{font-size:11px}}
-/* ================= END FACEBOOK-LIKE REDESIGN ================= */
-
 </style>
 </head>
 <body>
@@ -67,7 +48,7 @@ input,textarea,select{border:1px solid #ccd0d5;border-radius:8px;background:#fff
  <div class="auth-card">
   <h1>দেবরাজপুর মানবিক কল্যাণ সংগঠন</h1><div class="sub">সদস্য, সমাজসেবা, যোগাযোগ ও হিসাব ব্যবস্থাপনা</div>
   <div id="loginBox">
-   <div class="field"><label>ইমেইল</label><input id="loginEmail" type="email" autocomplete="username" placeholder="আপনার ইমেইল ঠিকানা"></div>
+   <div class="field"><label>ফোন নম্বর অথবা ইমেইল</label><input id="loginEmail" type="text" autocomplete="username" placeholder="01XXXXXXXXX অথবা ইমেইল"></div>
    <div class="field"><label>পাসওয়ার্ড</label><input id="loginPassword" type="password" placeholder="পাসওয়ার্ড"></div>
    <button class="btn primary" style="width:100%" id="loginBtn">লগইন করুন</button>
    <div class="auth-actions"><button class="btn" id="showRegister">নতুন সদস্য</button><button class="btn" id="resetBtn">পাসওয়ার্ড ভুলে গেছেন?</button></div>
@@ -78,7 +59,7 @@ input,textarea,select{border:1px solid #ccd0d5;border-radius:8px;background:#fff
    <div class="field"><label>ইমেইল</label><input id="regEmail" type="email" placeholder="আপনার ইমেইল"></div>
    <div class="field"><label>রক্তের গ্রুপ</label><select id="regBloodGroup"><option value="">নির্বাচন করুন</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
    <div class="field"><label>পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label><input id="regPassword" type="password"></div>
-   <button class="btn primary" style="width:100%" id="registerBtn">নিবন্ধন শুরু করুন</button>
+   <button class="btn primary" style="width:100%" id="registerBtn">ফোনে OTP পাঠান</button>
    <div id="signupOtpBox" class="hidden">
     <div class="field"><label>SMS OTP কোড</label><input id="signupOtp" inputmode="numeric" autocomplete="one-time-code" placeholder="৬ সংখ্যার OTP"></div>
     <button class="btn primary" style="width:100%" id="verifySignupOtpBtn">OTP যাচাই করে অ্যাকাউন্ট খুলুন</button>
@@ -108,7 +89,8 @@ input,textarea,select{border:1px solid #ccd0d5;border-radius:8px;background:#fff
  <div class="card"><div class="profile-cover"><img id="coverImage" alt="কভার ছবি"><button class="btn cover-control" id="coverUploadBtn">কভার ছবি বদলান</button><input id="coverFile" type="file" accept="image/jpeg,image/png,image/webp" class="hidden"></div>
  <div class="profile-body"><img id="profileAvatar" class="profile-avatar"><div class="profile-name" id="profileName"></div><div class="muted" id="profilePhone"></div><div class="muted" id="profileBloodGroup"></div><p id="profileBio" class="muted"></p><div class="profile-stats"><span><b id="followerCount">0</b> Followers</span><span><b id="followingCount">0</b> Following</span></div><div class="profile-actions"><button class="btn" data-page="memberCardPage">🪪 সদস্য কার্ড</button><button class="btn" id="editProfileBtn">প্রোফাইল এডিট</button><button class="btn" id="photoUploadBtn">প্রোফাইল ছবি</button><input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp" class="hidden"></div></div></div>
  <div id="profileEditCard" class="card pad hidden"><h3>প্রোফাইল তথ্য</h3><div class="field"><label>নাম</label><input id="editName"></div><div class="field"><label>ফোন</label><input id="editPhone"></div><div class="field"><label>বায়ো</label><textarea id="editBio" rows="3"></textarea></div><div class="field"><label>🩸 আপনার রক্তের গ্রুপ</label><select id="editBloodGroup"><option value="">নির্বাচন করুন</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div><button class="btn primary" id="saveProfileBtn">সংরক্ষণ</button>
- <p class="muted">লগইন ইমেইল ও পাসওয়ার্ড দিয়ে হবে। নিবন্ধনের সময় ফোন নম্বর OTP দিয়ে যাচাই করা হয়।</p><p class="muted">রক্তদাতা তালিকায় নাম যুক্ত করতে নিচের মেনু থেকে 🩸 রক্তদাতা খুলুন।</p></div>
+ <button class="btn" id="verifyPhoneBtn" type="button">📱 SMS OTP দিয়ে ফোন যাচাই ও লগইন চালু করুন</button>
+ <p class="muted">পুরোনো সদস্যরা একবার ফোন যাচাই করলে পরবর্তীতে ফোন নম্বর ও আগের পাসওয়ার্ড দিয়ে লগইন করতে পারবেন।</p><p class="muted">রক্তদাতা তালিকায় নাম যুক্ত করতে নিচের মেনু থেকে 🩸 রক্তদাতা খুলুন।</p></div>
  <h2 class="page-title">আমার পোস্ট</h2><div id="profilePosts"></div>
 </section>
 <section id="peoplePage" class="page hidden"><div class="card pad"><h2 class="page-title">সদস্যবৃন্দ</h2><input id="memberSearch" placeholder="নাম বা ইমেইল দিয়ে খুঁজুন"></div><div id="memberList"></div></section>
@@ -135,7 +117,7 @@ input,textarea,select{border:1px solid #ccd0d5;border-radius:8px;background:#fff
  <div class="card pad"><h3 class="page-title">সংগঠনের লোগো পরিবর্তন</h3><p class="muted">নতুন লোগো আপলোড করলে অ্যাপের হেডারে দেখা যাবে। JPG, PNG বা WEBP; সর্বোচ্চ ৩ MB।</p><img id="adminLogoPreview" class="logo" style="width:76px;height:76px;display:block;margin:8px 0"><input id="orgLogoFile" type="file" accept="image/jpeg,image/png,image/webp"><button class="btn primary" id="uploadOrgLogoBtn" style="margin-top:8px">লোগো আপলোড করুন</button><div id="logoUploadMsg"></div></div>
  <div class="card pad"><h3 class="page-title">পেমেন্ট যাচাই</h3><div id="adminPayments"></div></div>
  <div class="card pad"><h3 class="page-title">সদস্য ব্যবস্থাপনা</h3><div id="adminMemberList"></div></div>
- <div class="card pad"><h3 class="page-title">পাসওয়ার্ড সহায়তা</h3><p class="muted">Spark Plan-এ অ্যাডমিন অন্য সদস্যের Authentication পাসওয়ার্ড সরাসরি বদলাতে পারেন না। সদস্য নিজে লগইন পেজের “পাসওয়ার্ড ভুলে গেছেন?” ব্যবহার করে ইমেইলে রিসেট লিংক নিতে পারবেন।</p></div>
+ <div class="card pad"><h3 class="page-title">সদস্যের পাসওয়ার্ড রিসেট</h3><p class="muted">নিরাপদ Cloud Function সেটআপ থাকলে অ্যাডমিন নতুন পাসওয়ার্ড সেট করতে পারবেন।</p><div class="field"><label>সদস্যের UID</label><input id="resetMemberUid" placeholder="সদস্যের Firebase UID"></div><div class="field"><label>নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label><input id="adminNewPassword" type="password"></div><button class="btn red" id="adminResetPasswordBtn">নতুন পাসওয়ার্ড সেট করুন</button><div id="adminResetMsg"></div></div>
  <div class="card pad"><h3 class="page-title">নতুন নোটিশ</h3><textarea id="noticeText" rows="3" placeholder="নোটিশ লিখুন"></textarea><button class="btn primary" id="publishNoticeBtn" style="margin-top:8px">প্রকাশ করুন</button></div>
  <div class="card pad"><h3 class="page-title">অ্যাডমিন পোস্ট</h3><textarea id="adminPostText" rows="3" placeholder="ঘোষণা লিখুন"></textarea><button class="btn primary" id="adminPostBtn" style="margin-top:8px">পোস্ট করুন</button></div>
 </section>
@@ -146,7 +128,7 @@ input,textarea,select{border:1px solid #ccd0d5;border-radius:8px;background:#fff
 const firebaseConfig={apiKey:"AIzaSyCXRWUaM58EcL4Z2sRtYxb8UOYvufE0ThM",authDomain:"debrajpur-organization.firebaseapp.com",projectId:"debrajpur-organization",storageBucket:"debrajpur-organization.firebasestorage.app",messagingSenderId:"588510767760",appId:"1:588510767760:web:72a86ea1eb500e187c4615",measurementId:"G-X728RCVYZD"};
 const ADMIN_UID="5gTPF3QgFXQe1jzu4SRbIUqaVLH3";
 const CLOUDINARY_CLOUD_NAME="bpldup7i",CLOUDINARY_UPLOAD_PRESET="debrajpur_upload";
-firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.firestore();
+firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.firestore(),functions=firebase.app().functions("asia-south1");
 const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const monthsBn=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
 const money=n=>"৳"+Number(n||0).toLocaleString("bn-BD");
@@ -175,11 +157,20 @@ function getRecaptcha(){
  return signupRecaptcha;
 }
 $("loginBtn").onclick=async()=>{
- const email=$("loginEmail").value.trim(),password=$("loginPassword").value;
- if(!email||!password){msg("authMsg","ইমেইল ও পাসওয়ার্ড দিন।",true);return}
- if(!email.includes("@")){msg("authMsg","সঠিক ইমেইল ঠিকানা লিখুন।",true);return}
+ const identifier=$("loginEmail").value.trim(),password=$("loginPassword").value;
+ if(!identifier||!password){msg("authMsg","ফোন নম্বর/ইমেইল ও পাসওয়ার্ড দিন।",true);return}
  msg("authMsg","লগইন হচ্ছে...");
- try{await auth.signInWithEmailAndPassword(email,password);msg("authMsg","")}catch(e){msg("authMsg",e.message||"লগইন করা যায়নি।",true)}
+ try{
+  if(identifier.includes("@")){
+   await auth.signInWithEmailAndPassword(identifier,password);
+  }else{
+   const phone=normalizeBdPhone(identifier);
+   const loginResult=await functions.httpsCallable("phonePasswordLogin")({phone,password});
+   if(!loginResult.data.customToken)throw new Error("ফোন নম্বর অথবা পাসওয়ার্ড সঠিক নয়।");
+   await auth.signInWithCustomToken(loginResult.data.customToken);
+  }
+  msg("authMsg","");
+ }catch(e){msg("authMsg",e.message||"লগইন করা যায়নি।",true)}
 };
 $("registerBtn").onclick=async()=>{
  const name=$("regName").value.trim(),phone=$("regPhone").value.trim(),email=$("regEmail").value.trim(),bloodGroup=$("regBloodGroup").value,pass=$("regPassword").value;
@@ -189,7 +180,7 @@ $("registerBtn").onclick=async()=>{
   const methods=await auth.fetchSignInMethodsForEmail(email);
   if(methods.length)throw new Error("এই ইমেইলে আগে অ্যাকাউন্ট আছে। পুরোনো সদস্য হলে ইমেইল দিয়ে লগইন করে প্রোফাইল থেকে ফোন যাচাই করুন।");
   signupDraft={name,phone,phoneE164,email,bloodGroup,pass};
-  msg("authMsg","নিবন্ধন শুরু করুনো হচ্ছে...");
+  msg("authMsg","ফোনে OTP পাঠানো হচ্ছে...");
   signupConfirmation=await auth.signInWithPhoneNumber(phoneE164,getRecaptcha());
   $("signupOtpBox").classList.remove("hidden");
   $("registerBtn").disabled=true;
@@ -210,7 +201,7 @@ $("verifySignupOtpBtn").onclick=async()=>{
    phoneVerified:true,email:signupDraft.email,bloodGroup:signupDraft.bloodGroup,
    role:"member",bio:"",createdAt:firebase.firestore.FieldValue.serverTimestamp()
   },{merge:true});
-  signupDraft=null;signupConfirmation=null;msg("authMsg","ফোন যাচাই হয়েছে এবং ইমেইল অ্যাকাউন্ট তৈরি হয়েছে।");
+  signupDraft=null;signupConfirmation=null;try{await functions.httpsCallable("syncPhoneIndex")({});}catch(indexErr){console.warn("Phone index sync failed",indexErr.message)}msg("authMsg","ফোন যাচাই হয়েছে এবং অ্যাকাউন্ট তৈরি হয়েছে।");
  }catch(e){msg("authMsg",e.message||"OTP যাচাই বা অ্যাকাউন্ট তৈরি হয়নি।",true)}
  finally{signupInProgress=false}
 };
@@ -227,7 +218,26 @@ async function postMenu(id,p){let a=prompt("১ লিখুন = পোস্�
 async function loadProfile(uid){viewingUid=uid;let s=await db.collection("users").doc(uid).get();if(!s.exists)return;let p=s.data(),own=uid===currentUser.uid;$("profileAvatar").src=p.photoUrl||fallbackAvatar(p.name);$("coverImage").src=p.coverUrl||"https://images.unsplash.com/photo-150053085085?auto=format&fit=crop&w=1200&q=70";$("profileName").innerHTML=esc(p.name||p.email)+verified(uid);$("profilePhone").textContent=p.phone||p.email||"";$("profileBloodGroup").textContent=p.bloodGroup?"🩸 রক্তের গ্রুপ: "+p.bloodGroup:"🩸 রক্তের গ্রুপ দেওয়া হয়নি";$("profileBio").textContent=p.bio||"";$("profileEditCard").classList.add("hidden");$("editProfileBtn").classList.toggle("hidden",!own);$("photoUploadBtn").classList.toggle("hidden",!own);$("coverUploadBtn").classList.toggle("hidden",!own);let [f,g]=await Promise.all([db.collection("users").doc(uid).collection("followers").get(),db.collection("users").doc(uid).collection("following").get()]);$("followerCount").textContent=f.size;$("followingCount").textContent=g.size;loadPosts("profilePosts",uid)}
 $("editProfileBtn").onclick=()=>{$("profileEditCard").classList.toggle("hidden");$("editName").value=currentProfile.name||"";$("editPhone").value=currentProfile.phone||"";$("editBio").value=currentProfile.bio||"";$("editBloodGroup").value=currentProfile.bloodGroup||""};
 $("saveProfileBtn").onclick=async()=>{try{await db.collection("users").doc(currentUser.uid).set({name:$("editName").value.trim(),phone:$("editPhone").value.trim(),bio:$("editBio").value.trim(),bloodGroup:$("editBloodGroup").value,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});let s=await db.collection("users").doc(currentUser.uid).get();currentProfile=s.data();$("composerAvatar").src=myAvatar();loadProfile(currentUser.uid);alert("প্রোফাইল সংরক্ষণ হয়েছে")}catch(e){alert("সংরক্ষণ হয়নি: "+e.message)}};
-
+$("verifyPhoneBtn").onclick=async()=>{
+ try{
+  const phone=normalizeBdPhone($("editPhone").value.trim());
+  if(!confirm("এই নম্বরে SMS OTP পাঠানো হবে। চালিয়ে যাবেন?"))return;
+  if(memberRecaptcha){try{memberRecaptcha.clear()}catch(e){}memberRecaptcha=null;}
+  auth.languageCode="bn";
+  memberRecaptcha=new firebase.auth.RecaptchaVerifier("recaptcha-container",{size:"invisible"});
+  memberPhoneConfirmation=await auth.signInWithPhoneNumber(phone,memberRecaptcha);
+  const code=prompt("আপনার ফোনে আসা ৬ সংখ্যার OTP লিখুন:");
+  if(!code)return;
+  const credential=firebase.auth.PhoneAuthProvider.credential(memberPhoneConfirmation.verificationId,code.trim());
+  await currentUser.linkWithCredential(credential);
+  await db.collection("users").doc(currentUser.uid).set({
+   phone:$("editPhone").value.trim(),phoneE164:phone,phoneVerified:true,
+   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  },{merge:true});
+  const fresh=await db.collection("users").doc(currentUser.uid).get();currentProfile=fresh.data();await currentUser.getIdToken(true);try{await functions.httpsCallable("syncPhoneIndex")({});}catch(indexErr){console.warn("Phone index sync failed",indexErr.message)}
+  alert("ফোন নম্বর যাচাই হয়েছে। এখন থেকে ফোন নম্বর ও আগের পাসওয়ার্ড দিয়ে লগইন করতে পারবেন।");
+ }catch(e){alert("ফোন যাচাই হয়নি: "+(e.message||e))}
+};
 
 async function uploadImage(file){if(!file)return null;if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>3*1024*1024)throw Error("JPG, PNG বা WEBP ছবি দিন; সর্বোচ্চ ৩ MB।");let fd=new FormData();fd.append("file",file);fd.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);fd.append("folder","debrajpur-organization");let r=await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,{method:"POST",body:fd}),d=await r.json();if(!r.ok)throw Error(d.error?.message||"ছবি আপলোড হয়নি");return d.secure_url}
 $("uploadOrgLogoBtn").onclick=()=>$("orgLogoFile").click();
@@ -259,12 +269,12 @@ $("sendPrivateMessageBtn").onclick=async()=>{let text=$("privateMessageText").va
 $("privateBackBtn").onclick=()=>{$("privateConversation").classList.add("hidden");$("privateInboxHint").classList.remove("hidden");activePartner="";activeConversation=""};
 async function loadChat(){try{let s=await db.collection("chats").orderBy("createdAt","asc").limit(100).get();$("chatList").innerHTML=s.docs.map(d=>{let x=d.data();return `<div class="bubble ${x.uid===currentUser.uid?"mine":""}"><b>${esc(x.name)}</b><div>${esc(x.text)}</div><span class="small">${fmt(x.createdAt)}</span></div>`}).join("")||'<div class="empty">এখনো কোনো মেসেজ নেই</div>'}catch(e){$("chatList").textContent=e.message}}
 $("sendChatBtn").onclick=async()=>{let text=$("chatText").value.trim();if(!text)return;try{await db.collection("chats").add({uid:currentUser.uid,name:currentProfile.name,text,createdAt:firebase.firestore.FieldValue.serverTimestamp()});$("chatText").value="";loadChat()}catch(e){alert(e.message)}};
-
+$("adminResetPasswordBtn").onclick=async()=>{if(!isAdmin)return;let uid=$("resetMemberUid").value.trim(),newPassword=$("adminNewPassword").value;if(!uid||newPassword.length<6)return msg("adminResetMsg","UID ও কমপক্ষে ৬ অক্ষরের নতুন পাসওয়ার্ড দিন",true);try{let fn=firebase.app().functions("asia-south1").httpsCallable("adminResetMemberPassword");await fn({uid,newPassword});msg("adminResetMsg","সদস্যের পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে")}catch(e){msg("adminResetMsg","সার্ভার ফাংশন সেটআপ না থাকলে এটি কাজ করবে না: "+e.message,true)}};
 $("notifyBtn").onclick=async()=>{page("noticePage");try{let n=await db.collection("notifications").where("recipientUid","==",currentUser.uid).limit(50).get();if(!n.empty){let items=n.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));$("noticeList").innerHTML='<h3>আপনার নোটিফিকেশন</h3>'+items.map(x=>`<div class="notice"><b>${esc(x.title||"নোটিফিকেশন")}</b><p>${esc(x.text||x.message||"")}</p><span class="small">${fmt(x.createdAt)}</span></div>`).join("")+$("noticeList").innerHTML;} }catch(e){console.warn("Notification load:",e.message)}};$("searchInput").onkeydown=e=>{if(e.key==="Enter"){page("peoplePage");$("memberSearch").value=e.target.value;loadMembers()}};
 
 /* ================= DMKO FEATURE UPGRADE LAYER ================= */
 (function(){
- const call=name=>async()=>{throw new Error("এই সুবিধাটি Firebase Spark Plan-এ Cloud Functions ছাড়া চালানো যায় না: "+name)};
+ const call=name=>functions.httpsCallable(name);
  const dateYear=()=>new Date().getFullYear();
  const safeText=v=>String(v??"");
  let notificationUnsub=null,privateUnsub=null,groupUnsub=null,inboxUnsub=null,activePartnerLabel="সদস্য";
@@ -300,7 +310,21 @@ $("notifyBtn").onclick=async()=>{page("noticePage");try{let n=await db.collectio
    box.innerHTML=rows.length?rows.map(x=>`<div class="notice" data-notification="${esc(x.id)}" style="${x.read?"opacity:.65":"background:#f0faf4"}"><b>${esc(x.title||"নোটিফিকেশন")}</b><p>${esc(x.text||x.message||"")}</p><span class="small">${fmt(x.createdAt)} ${x.read?"· পড়া হয়েছে":"· নতুন"}</span></div>`).join(""):'<div class="empty">এখনো কোনো নোটিফিকেশন নেই।</div>';
   }catch(e){box.innerHTML=`<div class="msg error">নোটিফিকেশন লোড হয়নি: ${esc(e.message)}</div>`}
  }
- $("resetBtn").onclick=async()=>{const email=$("loginEmail").value.trim();if(!email||!email.includes("@"))return msg("authMsg","পাসওয়ার্ড রিসেটের জন্য ইমেইল লিখুন।",true);try{await auth.sendPasswordResetEmail(email);msg("authMsg","পাসওয়ার্ড রিসেট ইমেইল পাঠানো হয়েছে।")}catch(e){msg("authMsg",e.message,true)}};
+ $("resetBtn").onclick=async()=>{
+  const identifier=$("loginEmail").value.trim();if(!identifier)return msg("authMsg","ফোন নম্বর অথবা ইমেইল লিখুন।",true);
+  if(identifier.includes("@")){try{await auth.sendPasswordResetEmail(identifier);msg("authMsg","পাসওয়ার্ড রিসেট ইমেইল পাঠানো হয়েছে।")}catch(e){msg("authMsg",e.message,true)}return}
+  try{
+   const phone=normalizeBdPhone(identifier);
+   msg("authMsg","পাসওয়ার্ড রিসেটের OTP পাঠানো হচ্ছে...");
+   const confirmation=await auth.signInWithPhoneNumber(phone,getRecaptcha());
+   const code=prompt("SMS-এ পাওয়া ৬ সংখ্যার OTP লিখুন:");if(!code)return;
+   const result=await confirmation.confirm(code.trim());
+   if(!result.user.email){await auth.signOut();throw new Error("এই ফোন নম্বরের সঙ্গে ইমেইল অ্যাকাউন্ট যুক্ত নেই। আগে সদস্য অ্যাকাউন্টে ফোন নম্বর যাচাই করুন।")}
+   const newPassword=prompt("নতুন পাসওয়ার্ড দিন (কমপক্ষে ৬ অক্ষর):");
+   if(!newPassword||newPassword.length<6){await auth.signOut();throw new Error("নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।")}
+   await result.user.updatePassword(newPassword);await auth.signOut();msg("authMsg","SMS OTP যাচাই করে পাসওয়ার্ড পরিবর্তন হয়েছে। এখন নতুন পাসওয়ার্ড দিয়ে লগইন করুন।");
+  }catch(e){msg("authMsg",e.message||"ফোন OTP দিয়ে পাসওয়ার্ড রিসেট হয়নি।",true)}
+ };
  $("notifyBtn").onclick=()=>page("notificationPage");
  $("notificationList").addEventListener("click",async e=>{const el=e.target.closest("[data-notification]");if(!el)return;try{await db.collection("notifications").doc(el.dataset.notification).update({read:true,readAt:firebase.firestore.FieldValue.serverTimestamp()});loadNotifications()}catch(err){console.warn(err)}});
  $("markAllReadBtn").onclick=async()=>{try{const s=await db.collection("notifications").where("recipientUid","==",currentUser.uid).limit(100).get();const batch=db.batch();s.docs.filter(d=>!d.data().read).forEach(d=>batch.update(d.ref,{read:true,readAt:firebase.firestore.FieldValue.serverTimestamp()}));await batch.commit();loadNotifications()}catch(e){alert("নোটিফিকেশন আপডেট হয়নি: "+e.message)}};
@@ -324,13 +348,8 @@ $("notifyBtn").onclick=async()=>{page("noticePage");try{let n=await db.collectio
   if(!currentUser)return;const year=Number($("accountYear").value)||dateYear();$("accountYear").value=year;
   $("accountBreakdown").innerHTML='<div class="empty">হিসাব তৈরি হচ্ছে...</div>';
   try{
-   if(!isAdmin)throw new Error("সম্পূর্ণ সংগঠনের আয়-ব্যয়ের রিপোর্ট শুধু অ্যাডমিন দেখতে পারবেন।");
-   const [paySnap,expenseSnap]=await Promise.all([db.collection("payments").where("status","==","approved").get(),db.collection("expenses").get()]);
-   const payments=paySnap.docs.map(d=>d.data()).filter(x=>Number(x.chandaYear||((x.createdAt?.toDate?.()||new Date()).getFullYear()))===year);
-   const expenses=expenseSnap.docs.map(d=>d.data()).filter(x=>(x.expenseDate?.toDate?.()||x.createdAt?.toDate?.()||new Date()).getFullYear()===year);
-   const monthlyIn=Array(12).fill(0),monthlyOut=Array(12).fill(0);payments.forEach(x=>{const m=Number.isInteger(x.chandaMonth)?x.chandaMonth:(x.createdAt?.toDate?.()||new Date()).getMonth();if(m>=0&&m<12)monthlyIn[m]+=Number(x.amount||0)});expenses.forEach(x=>{const m=(x.expenseDate?.toDate?.()||x.createdAt?.toDate?.()||new Date()).getMonth();monthlyOut[m]+=Number(x.amount||0)});
-   const income=monthlyIn.reduce((a,b)=>a+b,0),expense=monthlyOut.reduce((a,b)=>a+b,0),transactions=[...payments.map(x=>({date:fmt(x.createdAt),label:x.name||"চাঁদা",type:"আয়",amount:x.amount})),...expenses.map(x=>({date:fmt(x.expenseDate||x.createdAt),label:x.title||"খরচ",type:"ব্যয়",amount:x.amount}))];
-   const report={income,expense,monthlyIncome:monthlyIn,monthlyExpense:monthlyOut,paymentCount:payments.length,transactions};
+   const report=(await call("getAccountsReport")({year})).data;
+   const income=Number(report.income||0),expense=Number(report.expense||0),monthlyIn=report.monthlyIncome||Array(12).fill(0),monthlyOut=report.monthlyExpense||Array(12).fill(0),transactions=report.transactions||[];
    $("accountIncome").textContent=money(income);$("accountExpense").textContent=money(expense);$("accountBalance").textContent=money(income-expense);$("accountCount").textContent=Number(report.paymentCount||0).toLocaleString("bn-BD");
    const rows=monthsBn.map((m,i)=>`<tr><td>${m}</td><td>${money(monthlyIn[i])}</td><td>${money(monthlyOut[i])}</td><td>${money(monthlyIn[i]-monthlyOut[i])}</td></tr>`).join("");
    $("accountBreakdown").innerHTML=`<h3>মাসভিত্তিক হিসাব · ${year}</h3><div class="table-wrap"><table class="table"><tr><th>মাস</th><th>আয়</th><th>ব্যয়</th><th>নিট</th></tr>${rows}</table></div><h3 style="margin-top:18px">লেনদেনের সারাংশ</h3><div class="table-wrap"><table class="table"><tr><th>তারিখ</th><th>বিবরণ</th><th>ধরন</th><th>টাকা</th></tr>${transactions.slice(0,100).map(t=>`<tr><td>${esc(t.date||"")}</td><td>${esc(t.label||"")}</td><td>${esc(t.type||"")}</td><td>${money(t.amount)}</td></tr>`).join("")||'<tr><td colspan="4">এই বছরে কোনো লেনদেন নেই</td></tr>'}</table></div><p class="small">হিসাবটি অ্যাপে সংরক্ষিত অনুমোদিত পেমেন্ট ও খরচের ওপর ভিত্তি করে। হাতে থাকা নগদ/ব্যাংক ব্যালেন্সের সঙ্গে মিলিয়ে নেবেন।</p>`;
@@ -355,7 +374,7 @@ $("notifyBtn").onclick=async()=>{page("noticePage");try{let n=await db.collectio
   try{await db.collection("aidRequests").add({uid:currentUser.uid,requesterName:currentProfile.name||"সদস্য",title,category,amount,description,status:"pending",createdAt:firebase.firestore.FieldValue.serverTimestamp()});$("aidTitle").value=$("aidAmount").value=$("aidDescription").value="";alert("আবেদন জমা হয়েছে। অ্যাডমিন যাচাই করবেন।");loadAidRequests()}catch(e){alert("আবেদন জমা হয়নি: "+e.message)}finally{b.disabled=false}
  };
  $("aidList").addEventListener("click",async e=>{const b=e.target.closest("[data-aid-status]");if(!b||!isAdmin)return;try{await db.collection("aidRequests").doc(b.dataset.aidId).update({status:b.dataset.aidStatus,reviewedBy:currentUser.uid,reviewedAt:firebase.firestore.FieldValue.serverTimestamp()});loadAidRequests()}catch(err){alert("স্ট্যাটাস পরিবর্তন হয়নি: "+err.message)}});
- $("aidList").addEventListener("click",async e=>{const b=e.target.closest("[data-aid-donate]");if(!b)return;const amount=Number(prompt("কত টাকা অনুদান দেবেন?"));if(!Number.isFinite(amount)||amount<=0)return;const trxId=prompt("বিকাশ/নগদ Transaction ID দিন:");if(!trxId)return;alert("অনলাইন অনুদান যাচাই ব্যবস্থা Cloud Functions-নির্ভর। Spark Plan-এ নিরাপদ বিকল্প যোগ না করা পর্যন্ত এই সুবিধাটি বন্ধ রাখা হয়েছে।")});
+ $("aidList").addEventListener("click",async e=>{const b=e.target.closest("[data-aid-donate]");if(!b)return;const amount=Number(prompt("কত টাকা অনুদান দেবেন?"));if(!Number.isFinite(amount)||amount<=0)return;const trxId=prompt("বিকাশ/নগদ Transaction ID দিন:");if(!trxId)return;try{await call("submitAidDonation")({aidRequestId:b.dataset.aidDonate,amount,trxId,method:prompt("মাধ্যম লিখুন: bkash অথবা nagad","bkash")||"bkash"});alert("অনুদান জমা হয়েছে। অ্যাডমিন যাচাই করবেন।")}catch(err){alert("অনুদান জমা হয়নি: "+err.message)}});
  async function loadAidDonations(){if(!isAdmin)return;$("aidDonationAdmin").classList.remove("hidden");try{const s=await db.collection("aidDonations").where("status","==","pending").limit(100).get();$("aidDonationList").innerHTML=s.docs.map(d=>{const x=d.data();return `<div class="aid-item"><b>${esc(x.donorName||"সদস্য")}</b><div class="small">${money(x.amount)} · ${esc(x.method)} · TrxID: ${esc(x.trxId)}</div><button class="btn primary" data-aid-donation="${d.id}" data-status="approved">অনুমোদন</button> <button class="btn red" data-aid-donation="${d.id}" data-status="rejected">বাতিল</button></div>`}).join("")||'<div class="empty">অপেক্ষমাণ অনুদান নেই</div>'}catch(e){$("aidDonationList").textContent=e.message}}
  $("aidDonationList").addEventListener("click",async e=>{const b=e.target.closest("[data-aid-donation]");if(!b||!isAdmin)return;try{await db.collection("aidDonations").doc(b.dataset.aidDonation).update({status:b.dataset.status,reviewedBy:currentUser.uid,reviewedAt:firebase.firestore.FieldValue.serverTimestamp()});loadAidDonations()}catch(err){alert(err.message)}});
 
@@ -396,8 +415,8 @@ $("notifyBtn").onclick=async()=>{page("noticePage");try{let n=await db.collectio
   if(!isAdmin||!uid||uid===currentUser.uid)return alert("এই সদস্যের জন্য কাজটি করা যাবে না।");
   const label=action==="delete"?"স্থায়ীভাবে মুছে ফেলবেন":action==="enable"?"আবার সক্রিয় করবেন":"নিষ্ক্রিয় করবেন";
   if(!confirm("সদস্যের Firebase Authentication অ্যাকাউন্টসহ "+label+"? এই কাজের আগে নিশ্চিত হোন।"))return;
-  if(action!=="delete")return alert("সদস্যের Authentication সক্রিয়/নিষ্ক্রিয় করতে Cloud Functions প্রয়োজন; Spark Plan-এ এই কাজটি বন্ধ রাখা হয়েছে।");
-  try{await db.collection("users").doc(uid).delete();alert("Firestore সদস্য প্রোফাইল মুছে ফেলা হয়েছে। সতর্কতা: Firebase Authentication লগইন অ্যাকাউন্টটি রয়ে গেছে; Spark Plan-এ সেটি নিরাপদে মুছতে পারবেন না।");loadAdmin()}catch(e){alert("কাজটি সম্পন্ন হয়নি: "+e.message)}
+  const fn=action==="delete"?"adminDeleteMemberAccount":"adminSetMemberStatus";
+  try{await call(fn)(action==="delete"?{uid}:{uid,disabled:action!=="enable"});alert(action==="delete"?"সদস্য অ্যাকাউন্ট মুছে ফেলা হয়েছে।":action==="enable"?"সদস্য অ্যাকাউন্ট সক্রিয় হয়েছে।":"সদস্য অ্যাকাউন্ট নিষ্ক্রিয় হয়েছে।");loadAdmin()}catch(e){alert("কাজটি সম্পন্ন হয়নি: "+e.message)}
  }
  // Replace old Firestore-only delete button with secure server-side deletion.
  const oldLoadAdmin=loadAdmin;
@@ -407,11 +426,11 @@ $("notifyBtn").onclick=async()=>{page("noticePage");try{let n=await db.collectio
  $("submitPaymentBtn").onclick=async()=>{
   const chandaMonth=Number($("chandaMonth").value),chandaYear=Number($("chandaYear").value),amount=Number($("paymentAmount").value),trxId=$("paymentTrx").value.trim();
   if(!Number.isInteger(chandaYear)||chandaYear<2000||chandaYear>2100||!Number.isInteger(chandaMonth)||chandaMonth<0||chandaMonth>11||!Number.isFinite(amount)||amount<=0||amount>1000000||trxId.length<5)return alert("সঠিক মাস, বছর, টাকা ও Transaction ID দিন।");
-  const b=$("submitPaymentBtn");b.disabled=true;try{await db.collection("payments").add({uid:currentUser.uid,name:currentProfile?.name||currentUser.email,email:currentUser.email,method:paymentMethod,paymentFor:`মাসিক চাঁদা — ${monthsBn[chandaMonth]} ${chandaYear}`,chandaType:"monthly",chandaMonth,chandaYear,amount,trxId,status:"pending",createdAt:firebase.firestore.FieldValue.serverTimestamp()});alert("পেমেন্ট জমা হয়েছে। অ্যাডমিন যাচাই করবেন।");$("paymentAmount").value=$("paymentTrx").value="";loadMyPayments()}catch(e){alert("পেমেন্ট জমা হয়নি: "+e.message)}finally{b.disabled=false}
+  const b=$("submitPaymentBtn");b.disabled=true;try{await call("submitPayment")({method:paymentMethod,chandaMonth,chandaYear,amount,trxId});alert("পেমেন্ট জমা হয়েছে। অ্যাডমিন যাচাই করবেন।");$("paymentAmount").value=$("paymentTrx").value="";loadMyPayments()}catch(e){alert("পেমেন্ট জমা হয়নি: "+e.message)}finally{b.disabled=false}
  };
 
  // Initial state after the existing auth listener has completed.
- const waitReady=setInterval(()=>{if(currentUser){clearInterval(waitReady);loadInbox();loadNotifications();if(notificationUnsub)notificationUnsub();notificationUnsub=db.collection("notifications").where("recipientUid","==",currentUser.uid).limit(100).onSnapshot(()=>loadNotifications(),e=>console.warn(e.message));if(inboxUnsub)inboxUnsub();inboxUnsub=db.collection("privateMessages").where("participants","array-contains",currentUser.uid).limit(150).onSnapshot(()=>loadInbox(),e=>console.warn(e.message));renderMemberCard()}},500);
+ const waitReady=setInterval(()=>{if(currentUser){clearInterval(waitReady);call("syncPhoneIndex")().catch(e=>console.warn("Phone index sync skipped:",e.message));loadInbox();loadNotifications();if(notificationUnsub)notificationUnsub();notificationUnsub=db.collection("notifications").where("recipientUid","==",currentUser.uid).limit(100).onSnapshot(()=>loadNotifications(),e=>console.warn(e.message));if(inboxUnsub)inboxUnsub();inboxUnsub=db.collection("privateMessages").where("participants","array-contains",currentUser.uid).limit(150).onSnapshot(()=>loadInbox(),e=>console.warn(e.message));renderMemberCard()}},500);
 })();
 /* ================= END DMKO FEATURE UPGRADE LAYER ================= */
 
