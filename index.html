@@ -19,7 +19,6 @@
 .composer{display:flex;gap:11px;align-items:center}.avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#e7eeea}.composer input{border:0;background:#f1f5f3;border-radius:24px}.composer .btn{white-space:nowrap}.post-head{display:flex;gap:10px;align-items:center;padding:15px 16px 7px}.post-head .meta{flex:1;min-width:0}.post-author{font-weight:900}.post-time{font-size:12px;color:var(--muted);margin-top:3px}.post-menu{border:0;background:#f0f4f2;border-radius:50%;width:35px;height:35px}.post-text{white-space:pre-wrap;line-height:1.55;padding:9px 16px 14px}.post-stats{display:flex;justify-content:space-between;padding:9px 16px;color:var(--muted);font-size:12px}.post-actions{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin:0 12px}.post-actions button{border:0;background:#fff;padding:11px 3px;font-weight:800;color:#637169}.post-actions button:hover{background:#f5f8f6}.liked{color:var(--blue)!important}.loved{color:var(--red)!important}.comment-box{padding:12px 16px;border-top:1px solid var(--line)}.comment-line{display:flex;gap:8px;margin:7px 0}.comment-bubble{background:#f0f4f2;border-radius:14px;padding:8px 11px;flex:1;font-size:13px}.comment-form{display:flex;gap:7px;margin-top:9px}.comment-form input{flex:1;min-width:0}
 .profile-cover{height:230px;background:linear-gradient(120deg,#087f5b,#2878e8);position:relative}.profile-cover img{width:100%;height:100%;object-fit:cover}.cover-control{position:absolute;right:12px;bottom:12px}.profile-body{padding:0 18px 18px}.profile-avatar{width:112px;height:112px;border:5px solid white;border-radius:50%;object-fit:cover;margin-top:-56px;position:relative;background:#eee}.profile-name{font-size:23px;font-weight:900;margin-top:6px}.profile-stats{display:flex;gap:24px;margin:12px 0;color:var(--muted);font-size:13px}.profile-stats b{color:var(--ink);font-size:17px}.profile-actions{display:flex;gap:8px;flex-wrap:wrap}.member{display:flex;align-items:center;gap:11px;padding:13px}.member .grow{flex:1;min-width:0}.member b{display:block}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{padding:15px;border-radius:14px;background:#f4f8f6;border:1px solid var(--line)}.metric b{font-size:23px;display:block;margin-top:5px}.table-wrap{overflow:auto}.table{border-collapse:collapse;width:100%;font-size:13px}.table th,.table td{padding:10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}.table th{background:#f3f7f5}.status{border-radius:20px;padding:5px 9px;font-size:11px;font-weight:900}.pending{background:#fff3d2;color:#8a6200}.approved{background:#dcf7e8;color:#087443}.rejected{background:#ffe5e9;color:#a51f38}.pay-methods{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pay-method{padding:15px;border:2px solid var(--line);border-radius:13px;text-align:center}.pay-method.active{border-color:var(--green);background:#effaf3}.pay-method b{font-size:18px}.pay-method strong{display:block;color:var(--green2);font-size:19px;margin:5px}.notice{padding:14px;border-bottom:1px solid var(--line)}.notice:last-child{border:0}.video-frame{width:100%;aspect-ratio:16/9;border:0;background:#111}.video-card h3{margin:12px 0 5px}.chat-thread{display:flex;flex-direction:column;gap:8px;max-height:45vh;overflow:auto;padding:12px;background:#f7faf8;border-radius:12px}.bubble{max-width:80%;background:#eaf1ed;border-radius:15px;padding:9px 12px;align-self:flex-start}.bubble.mine{background:#dcecff;align-self:flex-end}.compose-row{display:flex;gap:8px;margin-top:10px}.compose-row input{flex:1;min-width:0}.bottom{display:none}.empty{text-align:center;padding:25px;color:var(--muted)}.verified{color:#fff;background:#2680e9;border-radius:50%;font-size:10px;padding:2px 5px;margin-left:4px}
 @media(max-width:760px){.layout{display:block}.side{display:none}.shell{padding:12px 9px 90px}.topbar{padding:0 10px}.brand strong{max-width:150px;font-size:12px}.top-search{display:none}.bottom{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;border-top:1px solid var(--line);justify-content:space-around;padding:6px 2px env(safe-area-inset-bottom)}.bottom button{border:0;background:#fff;color:#68766f;font-size:10px;font-weight:800;padding:4px}.bottom button span{display:block;font-size:19px}.bottom button.active{color:var(--green)}.profile-cover{height:180px}.profile-avatar{width:96px;height:96px;margin-top:-48px}.grid2{gap:7px}.pad{padding:14px}}
-#recaptcha-container{position:fixed;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
 
 /* DMKO upgrade layer */
 .upgrade-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -43,12 +42,11 @@
 </style>
 </head>
 <body>
-<div id="recaptcha-container"></div>
 <div id="authSection" class="auth-wrap">
  <div class="auth-card">
   <h1>দেবরাজপুর মানবিক কল্যাণ সংগঠন</h1><div class="sub">সদস্য, সমাজসেবা, যোগাযোগ ও হিসাব ব্যবস্থাপনা</div>
   <div id="loginBox">
-   <div class="field"><label>ফোন নম্বর অথবা ইমেইল</label><input id="loginEmail" type="text" autocomplete="username" placeholder="01XXXXXXXXX অথবা ইমেইল"></div>
+   <div class="field"><label>ইমেইল</label><input id="loginEmail" type="email" autocomplete="username" placeholder="আপনার নিবন্ধিত ইমেইল"></div>
    <div class="field"><label>পাসওয়ার্ড</label><input id="loginPassword" type="password" placeholder="পাসওয়ার্ড"></div>
    <button class="btn primary" style="width:100%" id="loginBtn">লগইন করুন</button>
    <div class="auth-actions"><button class="btn" id="showRegister">নতুন সদস্য</button><button class="btn" id="resetBtn">পাসওয়ার্ড ভুলে গেছেন?</button></div>
@@ -59,11 +57,7 @@
    <div class="field"><label>ইমেইল</label><input id="regEmail" type="email" placeholder="আপনার ইমেইল"></div>
    <div class="field"><label>রক্তের গ্রুপ</label><select id="regBloodGroup"><option value="">নির্বাচন করুন</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
    <div class="field"><label>পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label><input id="regPassword" type="password"></div>
-   <button class="btn primary" style="width:100%" id="registerBtn">ফোনে OTP পাঠান</button>
-   <div id="signupOtpBox" class="hidden">
-    <div class="field"><label>SMS OTP কোড</label><input id="signupOtp" inputmode="numeric" autocomplete="one-time-code" placeholder="৬ সংখ্যার OTP"></div>
-    <button class="btn primary" style="width:100%" id="verifySignupOtpBtn">OTP যাচাই করে অ্যাকাউন্ট খুলুন</button>
-   </div>
+   <button class="btn primary" style="width:100%" id="registerBtn">সদস্য হিসেবে নিবন্ধন করুন</button>
    <button class="btn" style="width:100%;margin-top:8px" id="showLogin">লগইনে ফিরুন</button>
   </div><div id="authMsg"></div>
  </div>
@@ -88,9 +82,7 @@
 <section id="profilePage" class="page hidden">
  <div class="card"><div class="profile-cover"><img id="coverImage" alt="কভার ছবি"><button class="btn cover-control" id="coverUploadBtn">কভার ছবি বদলান</button><input id="coverFile" type="file" accept="image/jpeg,image/png,image/webp" class="hidden"></div>
  <div class="profile-body"><img id="profileAvatar" class="profile-avatar"><div class="profile-name" id="profileName"></div><div class="muted" id="profilePhone"></div><div class="muted" id="profileBloodGroup"></div><p id="profileBio" class="muted"></p><div class="profile-stats"><span><b id="followerCount">0</b> Followers</span><span><b id="followingCount">0</b> Following</span></div><div class="profile-actions"><button class="btn" data-page="memberCardPage">🪪 সদস্য কার্ড</button><button class="btn" id="editProfileBtn">প্রোফাইল এডিট</button><button class="btn" id="photoUploadBtn">প্রোফাইল ছবি</button><input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp" class="hidden"></div></div></div>
- <div id="profileEditCard" class="card pad hidden"><h3>প্রোফাইল তথ্য</h3><div class="field"><label>নাম</label><input id="editName"></div><div class="field"><label>ফোন</label><input id="editPhone"></div><div class="field"><label>বায়ো</label><textarea id="editBio" rows="3"></textarea></div><div class="field"><label>🩸 আপনার রক্তের গ্রুপ</label><select id="editBloodGroup"><option value="">নির্বাচন করুন</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div><button class="btn primary" id="saveProfileBtn">সংরক্ষণ</button>
- <button class="btn" id="verifyPhoneBtn" type="button">📱 SMS OTP দিয়ে ফোন যাচাই ও লগইন চালু করুন</button>
- <p class="muted">পুরোনো সদস্যরা একবার ফোন যাচাই করলে পরবর্তীতে ফোন নম্বর ও আগের পাসওয়ার্ড দিয়ে লগইন করতে পারবেন।</p><p class="muted">রক্তদাতা তালিকায় নাম যুক্ত করতে নিচের মেনু থেকে 🩸 রক্তদাতা খুলুন।</p></div>
+ <div id="profileEditCard" class="card pad hidden"><h3>প্রোফাইল তথ্য</h3><div class="field"><label>নাম</label><input id="editName"></div><div class="field"><label>ফোন</label><input id="editPhone"></div><div class="field"><label>বায়ো</label><textarea id="editBio" rows="3"></textarea></div><div class="field"><label>🩸 আপনার রক্তের গ্রুপ</label><select id="editBloodGroup"><option value="">নির্বাচন করুন</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div><button class="btn primary" id="saveProfileBtn">সংরক্ষণ</button><p class="muted">রক্তদাতা তালিকায় নাম যুক্ত করতে নিচের মেনু থেকে 🩸 রক্তদাতা খুলুন।</p></div>
  <h2 class="page-title">আমার পোস্ট</h2><div id="profilePosts"></div>
 </section>
 <section id="peoplePage" class="page hidden"><div class="card pad"><h2 class="page-title">সদস্যবৃন্দ</h2><input id="memberSearch" placeholder="নাম বা ইমেইল দিয়ে খুঁজুন"></div><div id="memberList"></div></section>
@@ -142,72 +134,39 @@ function page(id){if(id==="adminPage"&&!isAdmin){alert("শুধু অ্য�
 document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>{viewingUid="";page(b.dataset.page)});
 $("showRegister").onclick=()=>{$("loginBox").classList.add("hidden");$("registerBox").classList.remove("hidden");msg("authMsg","")};$("showLogin").onclick=()=>{$("registerBox").classList.add("hidden");$("loginBox").classList.remove("hidden");msg("authMsg","")};
 
-let signupConfirmation=null,signupDraft=null,signupRecaptcha=null,memberPhoneConfirmation=null,memberRecaptcha=null,signupInProgress=false;
-function normalizeBdPhone(value){
- let v=String(value||"").replace(/[^\d+]/g,"");
- if(v.startsWith("+880"))return v;
- if(v.startsWith("880"))return "+"+v;
- if(v.startsWith("01")&&v.length===11)return "+88"+v;
- throw new Error("বাংলাদেশের সঠিক ফোন নম্বর দিন: 01XXXXXXXXX");
-}
-function getRecaptcha(){
- auth.languageCode="bn";
- if(signupRecaptcha){try{signupRecaptcha.clear()}catch(e){} signupRecaptcha=null;}
- signupRecaptcha=new firebase.auth.RecaptchaVerifier("recaptcha-container",{size:"invisible"});
- return signupRecaptcha;
-}
 $("loginBtn").onclick=async()=>{
- const identifier=$("loginEmail").value.trim(),password=$("loginPassword").value;
- if(!identifier||!password){msg("authMsg","ফোন নম্বর/ইমেইল ও পাসওয়ার্ড দিন।",true);return}
+ const email=$("loginEmail").value.trim(),password=$("loginPassword").value;
+ if(!email||!password){msg("authMsg","ইমেইল ও পাসওয়ার্ড দিন।",true);return}
+ if(!email.includes("@")){msg("authMsg","লগইন করতে নিবন্ধিত ইমেইল ব্যবহার করুন।",true);return}
  msg("authMsg","লগইন হচ্ছে...");
  try{
-  if(identifier.includes("@")){
-   await auth.signInWithEmailAndPassword(identifier,password);
-  }else{
-   const phone=normalizeBdPhone(identifier);
-   const loginResult=await functions.httpsCallable("phonePasswordLogin")({phone,password});
-   if(!loginResult.data.customToken)throw new Error("ফোন নম্বর অথবা পাসওয়ার্ড সঠিক নয়।");
-   await auth.signInWithCustomToken(loginResult.data.customToken);
-  }
+  await auth.signInWithEmailAndPassword(email,password);
   msg("authMsg","");
  }catch(e){msg("authMsg",e.message||"লগইন করা যায়নি।",true)}
 };
 $("registerBtn").onclick=async()=>{
  const name=$("regName").value.trim(),phone=$("regPhone").value.trim(),email=$("regEmail").value.trim(),bloodGroup=$("regBloodGroup").value,pass=$("regPassword").value;
  if(!name||!phone||!email||pass.length<6){msg("authMsg","নাম, ফোন, ইমেইল ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।",true);return}
+ if(!email.includes("@")){msg("authMsg","সঠিক ইমেইল ঠিকানা দিন।",true);return}
+ const button=$("registerBtn");button.disabled=true;
  try{
-  const phoneE164=normalizeBdPhone(phone);
-  const methods=await auth.fetchSignInMethodsForEmail(email);
-  if(methods.length)throw new Error("এই ইমেইলে আগে অ্যাকাউন্ট আছে। পুরোনো সদস্য হলে ইমেইল দিয়ে লগইন করে প্রোফাইল থেকে ফোন যাচাই করুন।");
-  signupDraft={name,phone,phoneE164,email,bloodGroup,pass};
-  msg("authMsg","ফোনে OTP পাঠানো হচ্ছে...");
-  signupConfirmation=await auth.signInWithPhoneNumber(phoneE164,getRecaptcha());
-  $("signupOtpBox").classList.remove("hidden");
-  $("registerBtn").disabled=true;
-  msg("authMsg","SMS OTP পাঠানো হয়েছে। কোড লিখে যাচাই করুন।");
- }catch(e){msg("authMsg",e.message||"OTP পাঠানো যায়নি।",true)}
-};
-$("verifySignupOtpBtn").onclick=async()=>{
- if(!signupConfirmation||!signupDraft)return;
- const code=$("signupOtp").value.trim();
- if(!/^\d{6}$/.test(code)){msg("authMsg","৬ সংখ্যার OTP লিখুন।",true);return}
- signupInProgress=true;
- try{
-  const phoneResult=await signupConfirmation.confirm(code);
-  const emailCred=firebase.auth.EmailAuthProvider.credential(signupDraft.email,signupDraft.pass);
-  await phoneResult.user.linkWithCredential(emailCred);
-  await db.collection("users").doc(phoneResult.user.uid).set({
-   name:signupDraft.name,phone:signupDraft.phone,phoneE164:signupDraft.phoneE164,
-   phoneVerified:true,email:signupDraft.email,bloodGroup:signupDraft.bloodGroup,
-   role:"member",bio:"",createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  const credential=await auth.createUserWithEmailAndPassword(email,pass);
+  await db.collection("users").doc(credential.user.uid).set({
+   name,phone,email,bloodGroup,role:"member",bio:"",
+   phoneVerified:false,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
   },{merge:true});
-  signupDraft=null;signupConfirmation=null;try{await functions.httpsCallable("syncPhoneIndex")({});}catch(indexErr){console.warn("Phone index sync failed",indexErr.message)}msg("authMsg","ফোন যাচাই হয়েছে এবং অ্যাকাউন্ট তৈরি হয়েছে।");
- }catch(e){msg("authMsg",e.message||"OTP যাচাই বা অ্যাকাউন্ট তৈরি হয়নি।",true)}
- finally{signupInProgress=false}
+  msg("authMsg","নিবন্ধন সম্পন্ন হয়েছে। এখন ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন।");
+  $("registerBox").classList.add("hidden");
+  $("loginBox").classList.remove("hidden");
+  $("loginEmail").value=email;
+  $("loginPassword").value="";
+ }catch(e){msg("authMsg",e.message||"নিবন্ধন করা যায়নি।",true)}
+ finally{button.disabled=false}
 };
 $("resetBtn").onclick=async()=>{let email=$("loginEmail").value.trim();if(!email){msg("authMsg","আগে ইমেইল লিখুন।",true);return}try{await auth.sendPasswordResetEmail(email);msg("authMsg","পাসওয়ার্ড রিসেট ইমেইল পাঠানো হয়েছে।")}catch(e){msg("authMsg",e.message,true)}};
 $("logoutBtn").onclick=()=>{if(confirm("আপনি কি লগআউট করতে চান?"))auth.signOut()};$("bottomLogoutBtn").onclick=()=>{if(confirm("আপনি কি লগআউট করতে চান?"))auth.signOut()};
-auth.onAuthStateChanged(async u=>{currentUser=u;if(signupInProgress)return;if(!u){$("authSection").classList.remove("hidden");$("appSection").classList.add("hidden");return}try{$("authSection").classList.add("hidden");$("appSection").classList.remove("hidden");isAdmin=u.uid===ADMIN_UID;let s=await db.collection("users").doc(u.uid).get();currentProfile=s.exists?s.data():{name:u.email,email:u.email};if(!s.exists)await db.collection("users").doc(u.uid).set({name:u.email,email:u.email,role:"member",createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});$("composerAvatar").src=myAvatar();let settings=await db.collection("settings").doc("organization").get();$("orgLogo").src=settings.data()?.logoUrl||fallbackAvatar("DMKO");if($("adminLogoPreview"))$("adminLogoPreview").src=$("orgLogo").src;$("adminNav").classList.toggle("hidden",!isAdmin);$("adminBottomNav").classList.toggle("hidden",!isAdmin);$("expenseEntryCard").classList.toggle("hidden",!isAdmin);viewingUid=u.uid;page("homePage")}catch(e){alert("অ্যাকাউন্টের তথ্য লোড হয়নি: "+e.message)}});
+auth.onAuthStateChanged(async u=>{currentUser=u;if(!u){$("authSection").classList.remove("hidden");$("appSection").classList.add("hidden");return}try{$("authSection").classList.add("hidden");$("appSection").classList.remove("hidden");isAdmin=u.uid===ADMIN_UID;let s=await db.collection("users").doc(u.uid).get();currentProfile=s.exists?s.data():{name:u.email,email:u.email};if(!s.exists)await db.collection("users").doc(u.uid).set({name:u.email,email:u.email,role:"member",createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});$("composerAvatar").src=myAvatar();let settings=await db.collection("settings").doc("organization").get();$("orgLogo").src=settings.data()?.logoUrl||fallbackAvatar("DMKO");if($("adminLogoPreview"))$("adminLogoPreview").src=$("orgLogo").src;$("adminNav").classList.toggle("hidden",!isAdmin);$("adminBottomNav").classList.toggle("hidden",!isAdmin);$("expenseEntryCard").classList.toggle("hidden",!isAdmin);viewingUid=u.uid;page("homePage")}catch(e){alert("অ্যাকাউন্টের তথ্য লোড হয়নি: "+e.message)}});
 async function loadPosts(target="feedList",uid=null){let box=$(target);if(!box)return;box.innerHTML='<div class="empty">পোস্ট লোড হচ্ছে...</div>';try{let snap=await db.collection("posts").orderBy("createdAt","desc").limit(60).get();let docs=snap.docs.filter(d=>!uid||d.data().uid===uid);if(!docs.length){box.innerHTML='<div class="card empty">এখনও কোনো পোস্ট নেই।</div>';return}box.innerHTML="";for(let d of docs)await renderPost(d,box)}catch(e){box.innerHTML=`<div class="empty">পোস্ট লোড হয়নি: ${esc(e.message)}</div>`}}
 async function renderPost(doc,box){let p=doc.data(),id=doc.id;let rs=await db.collection("posts").doc(id).collection("reactions").get();let likes=0,loves=0,mine="";rs.forEach(r=>{r.data().type==="love"?loves++:likes++;if(r.id===currentUser.uid)mine=r.data().type});let cs=await db.collection("posts").doc(id).collection("comments").orderBy("createdAt","asc").limit(12).get();let comments=cs.docs.map(c=>{let x=c.data();return `<div class="comment-line"><img class="avatar" style="width:30px;height:30px" src="${esc(x.photoUrl||fallbackAvatar(x.name))}"><div class="comment-bubble"><b>${esc(x.name||"সদস্য")}</b><div>${esc(x.text)}</div></div></div>`}).join("");let can=isAdmin||p.uid===currentUser.uid;let el=document.createElement("article");el.className="card";el.innerHTML=`<div class="post-head"><img class="avatar" src="${esc(p.photoUrl||fallbackAvatar(p.author))}"><div class="meta"><div class="post-author">${esc(p.author||"সদস্য")}${verified(p.uid)}</div><div class="post-time">${fmt(p.createdAt)} ${p.pinned?"· 📌 পিন করা":""}</div></div>${can?`<button class="post-menu" data-menu>⋯</button>`:""}</div><div class="post-text">${esc(p.text||"")}</div>${p.mediaType==="video"&&p.mediaUrls?.[0]?`<video class="video-frame" controls src="${esc(p.mediaUrls[0])}"></video>`:""}<div class="post-stats"><span>👍 ${likes} · ❤️ ${loves}</span><span>${cs.size} মন্তব্য · ${p.shareCount||0} শেয়ার</span></div><div class="post-actions"><button class="${mine==="like"?"liked":""}" data-react="like">👍 Like</button><button class="${mine==="love"?"loved":""}" data-react="love">❤️ Love</button><button data-share>↗ Share</button></div><div class="comment-box"><div>${comments||'<span class="small">এখনও মন্তব্য নেই।</span>'}</div><div class="comment-form"><input id="comment-${id}" placeholder="মন্তব্য লিখুন"><button class="btn" data-comment>পাঠান</button></div></div>`;box.appendChild(el);el.querySelectorAll("[data-react]").forEach(b=>b.onclick=()=>react(id,b.dataset.react));el.querySelector("[data-share]").onclick=()=>sharePost(id,p);el.querySelector("[data-comment]").onclick=()=>addComment(id);if(el.querySelector("[data-menu]"))el.querySelector("[data-menu]").onclick=()=>postMenu(id,p)}
 $("postBtn").onclick=async()=>{let text=$("composerText").value.trim();if(!text)return alert("পোস্টের লেখা লিখুন");try{await db.collection("posts").add({text,uid:currentUser.uid,author:currentProfile.name||currentUser.email,photoUrl:currentProfile.photoUrl||"",mediaUrls:[],mediaType:"",likeCount:0,commentCount:0,shareCount:0,pinned:false,createdAt:firebase.firestore.FieldValue.serverTimestamp()});$("composerText").value="";loadPosts()}catch(e){alert("পোস্ট হয়নি: "+e.message)}};
@@ -218,27 +177,6 @@ async function postMenu(id,p){let a=prompt("১ লিখুন = পোস্�
 async function loadProfile(uid){viewingUid=uid;let s=await db.collection("users").doc(uid).get();if(!s.exists)return;let p=s.data(),own=uid===currentUser.uid;$("profileAvatar").src=p.photoUrl||fallbackAvatar(p.name);$("coverImage").src=p.coverUrl||"https://images.unsplash.com/photo-150053085085?auto=format&fit=crop&w=1200&q=70";$("profileName").innerHTML=esc(p.name||p.email)+verified(uid);$("profilePhone").textContent=p.phone||p.email||"";$("profileBloodGroup").textContent=p.bloodGroup?"🩸 রক্তের গ্রুপ: "+p.bloodGroup:"🩸 রক্তের গ্রুপ দেওয়া হয়নি";$("profileBio").textContent=p.bio||"";$("profileEditCard").classList.add("hidden");$("editProfileBtn").classList.toggle("hidden",!own);$("photoUploadBtn").classList.toggle("hidden",!own);$("coverUploadBtn").classList.toggle("hidden",!own);let [f,g]=await Promise.all([db.collection("users").doc(uid).collection("followers").get(),db.collection("users").doc(uid).collection("following").get()]);$("followerCount").textContent=f.size;$("followingCount").textContent=g.size;loadPosts("profilePosts",uid)}
 $("editProfileBtn").onclick=()=>{$("profileEditCard").classList.toggle("hidden");$("editName").value=currentProfile.name||"";$("editPhone").value=currentProfile.phone||"";$("editBio").value=currentProfile.bio||"";$("editBloodGroup").value=currentProfile.bloodGroup||""};
 $("saveProfileBtn").onclick=async()=>{try{await db.collection("users").doc(currentUser.uid).set({name:$("editName").value.trim(),phone:$("editPhone").value.trim(),bio:$("editBio").value.trim(),bloodGroup:$("editBloodGroup").value,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});let s=await db.collection("users").doc(currentUser.uid).get();currentProfile=s.data();$("composerAvatar").src=myAvatar();loadProfile(currentUser.uid);alert("প্রোফাইল সংরক্ষণ হয়েছে")}catch(e){alert("সংরক্ষণ হয়নি: "+e.message)}};
-$("verifyPhoneBtn").onclick=async()=>{
- try{
-  const phone=normalizeBdPhone($("editPhone").value.trim());
-  if(!confirm("এই নম্বরে SMS OTP পাঠানো হবে। চালিয়ে যাবেন?"))return;
-  if(memberRecaptcha){try{memberRecaptcha.clear()}catch(e){}memberRecaptcha=null;}
-  auth.languageCode="bn";
-  memberRecaptcha=new firebase.auth.RecaptchaVerifier("recaptcha-container",{size:"invisible"});
-  memberPhoneConfirmation=await auth.signInWithPhoneNumber(phone,memberRecaptcha);
-  const code=prompt("আপনার ফোনে আসা ৬ সংখ্যার OTP লিখুন:");
-  if(!code)return;
-  const credential=firebase.auth.PhoneAuthProvider.credential(memberPhoneConfirmation.verificationId,code.trim());
-  await currentUser.linkWithCredential(credential);
-  await db.collection("users").doc(currentUser.uid).set({
-   phone:$("editPhone").value.trim(),phoneE164:phone,phoneVerified:true,
-   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-  },{merge:true});
-  const fresh=await db.collection("users").doc(currentUser.uid).get();currentProfile=fresh.data();await currentUser.getIdToken(true);try{await functions.httpsCallable("syncPhoneIndex")({});}catch(indexErr){console.warn("Phone index sync failed",indexErr.message)}
-  alert("ফোন নম্বর যাচাই হয়েছে। এখন থেকে ফোন নম্বর ও আগের পাসওয়ার্ড দিয়ে লগইন করতে পারবেন।");
- }catch(e){alert("ফোন যাচাই হয়নি: "+(e.message||e))}
-};
-
 async function uploadImage(file){if(!file)return null;if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>3*1024*1024)throw Error("JPG, PNG বা WEBP ছবি দিন; সর্বোচ্চ ৩ MB।");let fd=new FormData();fd.append("file",file);fd.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);fd.append("folder","debrajpur-organization");let r=await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,{method:"POST",body:fd}),d=await r.json();if(!r.ok)throw Error(d.error?.message||"ছবি আপলোড হয়নি");return d.secure_url}
 $("uploadOrgLogoBtn").onclick=()=>$("orgLogoFile").click();
 $("orgLogoFile").onchange=async e=>{if(!isAdmin)return alert("শুধু অ্যাডমিন লোগো পরিবর্তন করতে পারবেন");try{let url=await uploadImage(e.target.files[0]);if(url){await db.collection("settings").doc("organization").set({logoUrl:url,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:currentUser.uid},{merge:true});$("orgLogo").src=url;$("adminLogoPreview").src=url;msg("logoUploadMsg","লোগো সফলভাবে আপলোড হয়েছে");}}catch(err){msg("logoUploadMsg",err.message,true)}e.target.value=""};
@@ -311,21 +249,12 @@ $("notifyBtn").onclick=async()=>{page("noticePage");try{let n=await db.collectio
   }catch(e){box.innerHTML=`<div class="msg error">নোটিফিকেশন লোড হয়নি: ${esc(e.message)}</div>`}
  }
  $("resetBtn").onclick=async()=>{
-  const identifier=$("loginEmail").value.trim();if(!identifier)return msg("authMsg","ফোন নম্বর অথবা ইমেইল লিখুন।",true);
-  if(identifier.includes("@")){try{await auth.sendPasswordResetEmail(identifier);msg("authMsg","পাসওয়ার্ড রিসেট ইমেইল পাঠানো হয়েছে।")}catch(e){msg("authMsg",e.message,true)}return}
-  try{
-   const phone=normalizeBdPhone(identifier);
-   msg("authMsg","পাসওয়ার্ড রিসেটের OTP পাঠানো হচ্ছে...");
-   const confirmation=await auth.signInWithPhoneNumber(phone,getRecaptcha());
-   const code=prompt("SMS-এ পাওয়া ৬ সংখ্যার OTP লিখুন:");if(!code)return;
-   const result=await confirmation.confirm(code.trim());
-   if(!result.user.email){await auth.signOut();throw new Error("এই ফোন নম্বরের সঙ্গে ইমেইল অ্যাকাউন্ট যুক্ত নেই। আগে সদস্য অ্যাকাউন্টে ফোন নম্বর যাচাই করুন।")}
-   const newPassword=prompt("নতুন পাসওয়ার্ড দিন (কমপক্ষে ৬ অক্ষর):");
-   if(!newPassword||newPassword.length<6){await auth.signOut();throw new Error("নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।")}
-   await result.user.updatePassword(newPassword);await auth.signOut();msg("authMsg","SMS OTP যাচাই করে পাসওয়ার্ড পরিবর্তন হয়েছে। এখন নতুন পাসওয়ার্ড দিয়ে লগইন করুন।");
-  }catch(e){msg("authMsg",e.message||"ফোন OTP দিয়ে পাসওয়ার্ড রিসেট হয়নি।",true)}
- };
- $("notifyBtn").onclick=()=>page("notificationPage");
+ const email=$("loginEmail").value.trim();
+ if(!email||!email.includes("@")){msg("authMsg","পাসওয়ার্ড রিসেট করতে নিবন্ধিত ইমেইল লিখুন।",true);return}
+ try{await auth.sendPasswordResetEmail(email);msg("authMsg","পাসওয়ার্ড রিসেট ইমেইল পাঠানো হয়েছে।")}
+ catch(e){msg("authMsg",e.message,true)}
+};
+$("notifyBtn").onclick=()=>page("notificationPage");
  $("notificationList").addEventListener("click",async e=>{const el=e.target.closest("[data-notification]");if(!el)return;try{await db.collection("notifications").doc(el.dataset.notification).update({read:true,readAt:firebase.firestore.FieldValue.serverTimestamp()});loadNotifications()}catch(err){console.warn(err)}});
  $("markAllReadBtn").onclick=async()=>{try{const s=await db.collection("notifications").where("recipientUid","==",currentUser.uid).limit(100).get();const batch=db.batch();s.docs.filter(d=>!d.data().read).forEach(d=>batch.update(d.ref,{read:true,readAt:firebase.firestore.FieldValue.serverTimestamp()}));await batch.commit();loadNotifications()}catch(e){alert("নোটিফিকেশন আপডেট হয়নি: "+e.message)}};
 
